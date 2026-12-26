@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Community Guidelines · Chapter</title>
+    <meta name="description" content="The rules every Chapter member follows, and how we enforce them to keep couples and their stories safe." />
+    <meta name="theme-color" content="#fff6f8" />
+    <link rel="icon" type="image/x-icon" href="./assets/logo/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --cream: #fff6f8;
+        --cream-2: #fdecef;
+        --paper: #fff;
+        --blush: #fde4ea;
+        --rose: #c45577;
+        --rose-dark: #ab4566;
+        --ink: #3b2a30;
+        --text: #5a454c;
+        --muted: #8f7a80;
+        --line: rgba(59, 42, 48, 0.12);
+        --serif: "Instrument Serif", Georgia, serif;
+        --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+        --pad: clamp(1.2rem, 5vw, 4rem);
+        --wrap: 1160px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      body {
+        background: var(--cream);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ::selection {
+        background: var(--blush);
+        color: var(--ink);
+      }
+      :focus-visible {
+        outline: 2px solid var(--rose);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .logo {
+        display: block;
+        width: auto;
+        aspect-ratio: 1806 / 756;
+        fill: currentColor;
+      }
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        z-index: 100;
+        padding: 0.6rem 1rem;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+      }
+      .skip:focus {
+        top: 1rem;
+      }
+
+      /* ---------- top bar ---------- */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.8rem var(--pad);
+        background: rgba(255, 246, 248, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .top-logo {
+        color: var(--ink);
+      }
+      .top-logo .logo {
+        height: 30px;
+      }
+      .top-right {
+        display: flex;
+        align-items: center;
+        gap: clamp(0.8rem, 2.5vw, 1.8rem);
+      }
+      .top-link {
+        font-size: 0.9rem;
+        color: var(--text);
+      }
+      .top-link:hover {
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 1.1rem;
+        border-radius: 999px;
+        background: var(--rose);
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: background 0.25s;
+      }
+      .btn:hover {
+        background: var(--rose-dark);
+      }
+
+      /* ---------- heading ---------- */
+      .head,
+      .doc {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding-left: var(--pad);
+        padding-right: var(--pad);
+      }
+      .head {
+        padding-top: clamp(3rem, 9vh, 5.5rem);
+        padding-bottom: clamp(2.2rem, 5vh, 3.2rem);
+      }
+      .kicker {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        background: var(--blush);
+        color: var(--rose-dark);
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-bottom: 1.1rem;
+      }
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        color: var(--ink);
+        font-size: clamp(2.7rem, 6.5vw, 4.8rem);
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 2.6rem;
+        margin-top: 1.8rem;
+        padding-top: 1.3rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .meta b {
+        display: block;
+        margin-top: 0.2rem;
+        font-weight: 400;
+        font-size: 0.95rem;
+        color: var(--ink);
+      }
+      .intro {
+        max-width: 66ch;
+        margin-top: 1.8rem;
+      }
+      .intro p {
+        font-size: 1.04rem;
+        line-height: 1.75;
+        margin-bottom: 1rem;
+      }
+      .intro p:last-child {
+        margin-bottom: 0;
+      }
+      .intro strong {
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .intro a,
+      .sheet a {
+        color: var(--rose-dark);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      /* ---------- contents + document ---------- */
+      .doc {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: start;
+        padding-bottom: clamp(4rem, 10vh, 6rem);
+      }
+      .toc {
+        position: sticky;
+        top: 88px;
+      }
+      .toc summary {
+        list-style: none;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: 0.8rem;
+        pointer-events: none;
+      }
+      .toc summary::-webkit-details-marker {
+        display: none;
+      }
+      .toc ol {
+        list-style: none;
+        counter-reset: toc;
+        display: grid;
+        gap: 0.15rem;
+      }
+      .toc li {
+        counter-increment: toc;
+      }
+      .toc a {
+        display: block;
+        padding: 0.3rem 0 0.3rem 0.8rem;
+        border-left: 2px solid transparent;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        color: var(--muted);
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .toc a::before {
+        content: counter(toc) ". ";
+      }
+      .toc a:hover {
+        color: var(--ink);
+      }
+      .toc a.on {
+        color: var(--ink);
+        border-left-color: var(--rose);
+      }
+
+      .sheet {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(1.5rem, 4vw, 3.2rem);
+        max-width: 780px;
+      }
+      .sheet section {
+        scroll-margin-top: 90px;
+        padding: 2.4rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .sheet section:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+      .sheet section:last-child {
+        padding-bottom: 0;
+      }
+      .sheet h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        color: var(--ink);
+        font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        margin-bottom: 1.1rem;
+      }
+      .sheet h3 {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--ink);
+        margin: 1.7rem 0 0.5rem;
+      }
+      .sheet p,
+      .sheet li,
+      .sheet dd {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: var(--text);
+      }
+      .sheet p {
+        margin-bottom: 1rem;
+      }
+      .sheet p:last-child {
+        margin-bottom: 0;
+      }
+      .sheet strong {
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .sheet ul {
+        list-style: none;
+        display: grid;
+        gap: 0.6rem;
+        margin: 0.4rem 0 1.2rem;
+      }
+      .sheet li {
+        position: relative;
+        padding-left: 1.3rem;
+      }
+      .sheet li::before {
+        content: "";
+        position: absolute;
+        left: 0.15rem;
+        top: 0.72em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--rose);
+      }
+
+      .notice {
+        background: var(--cream-2);
+        border-radius: 16px;
+        padding: clamp(1.1rem, 2.2vw, 1.5rem);
+      }
+      .notice p {
+        font-size: 0.92rem;
+        line-height: 1.75;
+      }
+      .deftable {
+        display: grid;
+        margin: 0.4rem 0 1.2rem;
+      }
+      .deftable div {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 1.2rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .deftable div:first-child {
+        padding-top: 0.2rem;
+      }
+      .deftable div:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+      .deftable dt {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      .fill {
+        margin-top: 0.8rem;
+        padding: 0.4rem 1.4rem;
+        border-radius: 16px;
+        background: var(--cream-2);
+      }
+      .fill div {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .fill div:last-child {
+        border-bottom: 0;
+      }
+      .fill dt {
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      .fill dd {
+        color: var(--ink);
+      }
+
+      /* ---------- footer ---------- */
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 2.4rem var(--pad) 1.6rem;
+      }
+      .f-row,
+      .f-note {
+        max-width: var(--wrap);
+        margin: 0 auto;
+      }
+      .f-row {
+        display: grid;
+        grid-template-columns: 1.4fr auto auto;
+        align-items: start;
+        gap: 2rem clamp(2.5rem, 6vw, 6rem);
+      }
+      .f-addr {
+        margin-top: 1rem;
+        font-style: normal;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--text);
+      }
+      .f-addr b {
+        display: block;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .f-logo {
+        color: var(--ink);
+      }
+      .f-logo .logo {
+        height: 32px;
+      }
+      .f-links {
+        display: grid;
+        gap: 0.35rem;
+      }
+      .f-links a {
+        font-size: 0.9rem;
+        color: var(--text);
+      }
+      .f-links a:hover,
+      .f-links a[aria-current] {
+        color: var(--ink);
+      }
+      .socials {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .socials a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        color: var(--ink);
+        transition: background 0.2s;
+      }
+      .socials a:hover {
+        background: var(--blush);
+      }
+      .f-note {
+        margin-top: 1.8rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      /* ---------- phones ---------- */
+      @media (max-width: 900px) {
+        .f-row {
+          grid-template-columns: 1fr;
+        }
+        .doc {
+          grid-template-columns: 1fr;
+          gap: 1.2rem;
+        }
+        .toc {
+          position: static;
+          background: var(--paper);
+          border: 1px solid var(--line);
+          border-radius: 18px;
+          padding: 0.9rem 1.2rem;
+        }
+        .toc summary {
+          pointer-events: auto;
+          cursor: pointer;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin: 0;
+          font-size: 0.9rem;
+          color: var(--ink);
+        }
+        .toc summary::after {
+          content: "+";
+          font-size: 1.2rem;
+          color: var(--rose);
+        }
+        .toc[open] summary::after {
+          content: "\2212";
+        }
+        .toc[open] ol {
+          margin-top: 0.7rem;
+        }
+        .toc a {
+          border-left: 0;
+          padding-left: 0;
+        }
+        .deftable div,
+        .fill div {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+      }
+      @media (max-width: 600px) {
+        .top-link {
+          display: none;
+        }
+        .sheet {
+          border-radius: 18px;
+        }
+      }
+      @media print {
+        .top,
+        .toc,
+        footer,
+        .skip {
+          display: none;
+        }
+        body {
+          background: #fff;
+        }
+        .doc {
+          display: block;
+          padding: 0;
+        }
+        .sheet {
+          border: 0;
+          padding: 0;
+          max-width: none;
+        }
+        .sheet section {
+          break-inside: avoid;
+        }
+      }
+
+      /* ---------- guidelines additions: numbered lists and tables ---------- */
+      .sheet ol {
+        list-style: none;
+        counter-reset: step;
+        display: grid;
+        gap: 0.6rem;
+        margin: 0.4rem 0 1.2rem;
+      }
+      .sheet ol li {
+        counter-increment: step;
+        padding-left: 1.9rem;
+      }
+      .sheet ol li::before {
+        content: counter(step) ".";
+        left: 0;
+        top: 0;
+        width: auto;
+        height: auto;
+        border-radius: 0;
+        background: none;
+        color: var(--rose-dark);
+        font-weight: 500;
+      }
+      .sheet section > :last-child {
+        margin-bottom: 0;
+      }
+      .sheet .notice {
+        margin: 0.4rem 0 1.2rem;
+      }
+      .grid {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        margin: 0.4rem 0 1.4rem;
+      }
+      .grid th,
+      .grid td {
+        padding: 0.95rem 1.2rem 0.95rem 0;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+      .grid th:last-child,
+      .grid td:last-child {
+        padding-right: 0;
+      }
+      .grid thead th {
+        padding-top: 0.4rem;
+        padding-bottom: 0.6rem;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .grid tbody th {
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .grid tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+      .cols-3 th:first-child {
+        width: 17%;
+      }
+      .cols-3 th:last-child {
+        width: 32%;
+      }
+      @media (min-width: 901px) {
+        /* a long contents list scrolls by itself on short screens */
+        .toc {
+          max-height: calc(100vh - 110px);
+          overflow-y: auto;
+          scrollbar-width: thin;
+        }
+      }
+      @media (max-width: 600px) {
+        .grid,
+        .grid tbody,
+        .grid tr,
+        .grid tbody th,
+        .grid td {
+          display: block;
+          width: 100%;
+        }
+        .grid thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        .grid tbody tr {
+          padding: 1rem 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .grid tbody tr:last-child {
+          border-bottom: 0;
+        }
+        .grid tbody th,
+        .grid td {
+          padding: 0;
+          border: 0;
+        }
+        .grid td {
+          margin-top: 0.5rem;
+        }
+        .grid td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 0.8rem;
+          color: var(--muted);
+        }
+      }
+      @media print {
+        .sheet section {
+          break-inside: auto;
+        }
+        .sheet h2,
+        .sheet h3 {
+          break-after: avoid;
+        }
+        .sheet li,
+        .grid tr,
+        .notice {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="chapter-logo" viewBox="116 536 1806 756"><path d="M1911.74,837.09c-6.07-3.17-13.5,8.91-22.63,7.07-13.13-2.65-9.65-30.33-24.76-51.26-15.69-21.73-48.4-32.46-74.89-27.65-35.28,6.41-64.2,40.18-71.44,84.39v-47.65c0-12.53-3.19-22.04-9.55-28.52-6.37-6.48-14.86-9.73-25.46-9.73s-18.04,2.94-22.27,8.79v183.17c0,37.95-31.17,68.74-69.68,68.85-26.08,0-47.09-6.79-62.98-20.37-15.91-13.59-25.77-33.76-29.57-60.51,41.13,0,74.96-10.34,101.46-31.01,26.51-20.7,39.77-46.72,39.77-78.06,0-19.22-6.14-35.83-18.45-49.84-12.31-14-31.81-21-58.53-21-36.9,0-67.25,12.86-91,38.57-23.75,25.7-35.63,61.43-35.63,107.19,0,30.98,6.32,56.76,18.66,77.59-1.45,3.08-3,5.98-4.68,8.61-12.31,19.23-31.6,28.84-57.89,28.84-17.4,0-32.78-6.28-46.14-18.81-13.36-12.53-20.04-30.3-20.04-53.28v-156.01c6.78-.26,13.48-.71,20.37-.71l.51-1.26h87.93c0-7.94-1.4-13.59-4.14-16.94-2.76-3.33-8.6-5-17.5-5h-87.17v-92.79c-5.96-5.85-13.79-8.78-23.54-8.78s-17.81,3.23-24.18,9.71c-7.33,7.46-10.43,18.92-9.33,34.39,2.25,31.68-17.51,60.83-48.73,68.76l-35.65,9.05c-1.03.26-2.1-.03-2.87-.75-20.22-18.94-47.94-28.4-83.16-28.4s-65.45,17.36-87.49,52.04v-13.79c0-12.53-3.19-22.04-9.55-28.52-6.37-6.48-14.86-9.73-25.46-9.73s-18.04,2.94-22.27,8.79v245.46c-26.37,11.63-45.68,7.79-57.89-11.63-7.65-12.13-11.46-30.1-11.46-53.91v-179.92c-5.94-5.85-14.95-8.79-27.05-8.79s-20.89,6.07-26.39,18.2c-12.3-12.13-33.09-18.2-62.36-18.2-38.18,0-68.83,11.51-91.95,34.49-23.13,22.99-34.68,58.72-34.68,107.21,0,36.72,5.51,66.33,16.44,88.96-11.74,20.09-25.05,30.15-39.98,30.15s-26.1-6.05-33.73-18.18c-7.65-12.13-11.46-30.1-11.46-53.91v-89.03c0-32.18-8.16-56.83-24.49-73.98-16.33-17.14-38.28-25.71-65.85-25.71-33.32,0-58.9,11.68-76.73,35.03-2.54,3.33-7.9,1.51-7.9-2.66v-15.32c0-15.24,5.42-30.17,15.68-41.58,36.63-40.74,54.95-80.83,54.95-120.28s-11.74-65.11-35.1-75.47c-1.1-.49-3.11-.98-4.31-1.09-36.5-3.35-60.69,8.67-72.59,36.12-10.6,24.45-15.9,63.86-15.9,118.18v169.78c-.06,2.46-.13,4.91-.2,7.37.14,7.39.05,24.64-4.53,44.86v65.71c1.63-3.25,3.17-6.52,4.73-9.78v36.15c0,12.53,3.18,22.04,9.55,28.52,6.35,6.5,14.84,9.73,25.44,9.73s18.04-2.93,22.28-8.79v-107.19c0-53.08,7.2-90.91,21.63-113.48,14.41-22.57,32.86-33.84,55.35-33.84,25.46,0,38.18,24.86,38.18,74.61v89.01c0,29.27,8.8,53.2,26.41,71.78,17.59,18.6,39.77,27.91,66.49,27.91s48.25-11.41,64.98-34.18c18.54,22.72,45.83,34.18,82.01,34.18,17.81,0,33.73-5.02,47.73-15.05,14.07-10.08,25.15-23.74,33.01-40.97,13.97,37.34,42.4,56.02,85.35,56.02,12.78,0,24.19-2.34,34.35-6.72v204.83c0,12.53,3.18,22.04,9.55,28.52,6.37,6.48,14.84,9.71,25.46,9.71s18.02-2.92,22.27-8.78v-373.01c0-38.45,8.91-67.28,26.72-86.51,17.81-19.22,36.59-28.84,56.32-28.84,17.4,0,31.42,5.87,42.06,17.59,2.23,2.45,1.2,6.38-1.76,7.91-65.27,33.85-97.9,84.08-97.9,150.67,0,29.25,7.53,50.58,22.59,63.94,15.05,13.38,32.35,20.07,51.85,20.07,33.09,0,59.91-12.43,80.5-37.31,20.56-24.86,30.86-57.45,30.86-97.79s-7.01-72.41-21.01-96.24c21.78-6.82,44.29-11.9,67.44-15.45v137.69c0,36.38,10.39,63.74,31.17,82.14,20.78,18.38,49,27.58,84.63,27.58s62.03-11.07,79.23-33.23c2.2-2.84,3.86-6.05,5.78-9.08,2.25,2.36,4.49,4.72,6.96,6.89,26.93,23.62,62.67,35.42,107.2,35.42,32.77,0,59.33-6.96,79.82-20.76,1.58,4.3,3.77,8.03,6.73,11.03,6.35,6.5,14.84,9.73,25.44,9.73s18.04-2.93,22.28-8.79v-99.67c0-24.66,7.94-54.84,23.85-90.59,15.91-35.73,33.83-53.6,53.77-53.6,11.46,0,21.21,4.81,29.27,14.42,6.08,7.25,8.04,13.66,10.58,20.01,4.43,11.05,11.84,30,25.61,38.41,15.51,9.48,41.37,7.03,50.65-6.53,6.06-8.86,5.27-22.79,0-25.55ZM402.16,595.09c2.54-19.22,8.04-28.84,16.54-28.84,15.28,0,22.9,17.35,22.9,52.04s-14.41,70.42-43.25,107.21c0-67.72,1.26-111.17,3.81-130.4ZM826.57,939.89c0,25.08-7.54,45.46-22.59,61.12-15.07,15.68-28.95,23.52-41.68,23.52s-22.9-2.4-30.53-7.21c-7.65-4.8-14.43-16.39-20.37-34.79-5.94-18.38-8.91-44.1-8.91-77.11,0-50.15,7.01-82.75,21.01-97.8,6.77-7.94,14-13.16,21.63-15.68,7.63-2.5,17.92-3.76,30.86-3.76s24.6,6.07,34.99,18.18c10.39,12.13,15.6,28.01,15.6,47.65v85.88ZM1109.72,1023.9c-11.05,0-20.59-5.02-28.64-15.05-8.06-10.03-12.1-24.23-12.1-42.62,0-56,28-99.06,83.99-129.14,5.94,20.48,8.92,48.69,8.92,84.62,0,68.13-17.4,102.19-52.18,102.19ZM1496.58,914.82c0-45.97,4.35-78.57,13.05-97.8,8.68-19.22,23.01-28.84,42.94-28.84,13.13,0,23.32,4.29,30.53,12.86s10.82,21,10.82,37.29c0,25.51-9.65,44.73-28.95,57.68-19.31,12.96-42.12,21.1-68.4,24.44v-5.63Z" /><path d="M319.31,987.83c-6.05,5.92-17.46,17.04-37.41,22.91-8.33,2.45-17.22,3.67-26.67,3.67-25.42,0-45.21-9.16-59.39-27.51-14.18-18.34-21.27-48.04-21.27-89.1s3.78-71.17,11.33-90.36c7.54-19.17,19.98-28.77,37.29-28.77,9.95,0,18.42,4.8,25.42,14.38,6.98,9.6,10.49,20.22,10.49,31.89s-1.09,20.64-3.31,26.89c2.95,5,9.2,7.51,18.78,7.51,5.16,0,10.51-3.14,16.04-9.38,5.52-6.26,8.27-14.59,8.27-25.02,0-19.17-5.34-35.74-16.02-49.71-10.69-13.96-27.62-20.95-50.82-20.95-32.04,0-58.39,12.82-79.01,38.47-20.62,25.63-30.93,61.27-30.93,106.91s11.69,80.27,35.08,103.81c23.38,23.56,55.71,35.33,96.95,35.33,18.79,0,35.64-3.77,50.56-11.26,14.91-7.5,26.51-17.08,34.8-28.77,1.31-1.85,2.51-3.71,3.66-5.58v-46.38c-3.66,13.15-10.63,28.09-23.83,41.02Z" /></symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="top">
+      <a href="index.html" class="top-logo" aria-label="Chapter home"><svg class="logo" aria-hidden="true"><use href="#chapter-logo" /></svg></a>
+      <nav class="top-right" aria-label="Main">
+        <a class="top-link" href="index.html">Home</a>
+        <a class="top-link" href="terms.html">Terms of Service</a>
+        <a class="btn" href="index.html#get">Get the app</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="head">
+        <p class="kicker">How we look after each other</p>
+        <h1>Community Guidelines</h1>
+        <div class="meta">
+          <div>Last updated<b>November 2026</b></div>
+          <div>Applies to<b>Every Chapter account, brand and feature</b></div>
+          <div>Governed by<b>The laws of India</b></div>
+        </div>
+        <div class="intro">
+          <p>Chapter is a place for couples to keep their story safe and share the parts they choose with others.</p>
+          <p>These Community Guidelines set the rules every member must follow. They are <strong>binding</strong>, and breaking them can lead to content removal, warnings, strikes, suspension or a permanent ban.</p>
+        </div>
+      </div>
+
+
+      <div class="doc">
+        <details class="toc" open>
+          <summary>Contents</summary>
+          <ol>
+            <li><a href="#scope">Introduction and scope</a></li>
+            <li><a href="#principles">Core principles</a></li>
+            <li><a href="#accounts">Accounts, eligibility and identity</a></li>
+            <li><a href="#privacy">Privacy, consent and private content</a></li>
+            <li><a href="#nsfw">NSFW, nudity and sexual content</a></li>
+            <li><a href="#harassment">Harassment, bullying, hate and threats</a></li>
+            <li><a href="#violence">Violence, self-harm and dangerous content</a></li>
+            <li><a href="#minors">Minors and child safety</a></li>
+            <li><a href="#illegal">Illegal activity, scams, spam and platform manipulation</a></li>
+            <li><a href="#misinformation">Misinformation and intellectual property</a></li>
+            <li><a href="#features">Rules for specific features</a></li>
+            <li><a href="#breakups">Breakups, relationship changes and shared memories</a></li>
+            <li><a href="#reporting">Reporting violations</a></li>
+            <li><a href="#enforcement">Enforcement: warnings, strikes, suspensions and bans</a></li>
+            <li><a href="#appeals">Appeals, disputes and account recovery</a></li>
+            <li><a href="#contact">Law enforcement, changes and contact</a></li>
+          </ol>
+        </details>
+        <article class="sheet">
+        <section id="scope">
+          <h2>Introduction and scope</h2>
+          <h3>Who these guidelines apply to</h3>
+          <p>These guidelines apply to every person and organisation that uses Chapter, including:</p>
+          <ul>
+            <li>Both partners on every couple account, individually and together.</li>
+            <li>Brands, advertisers and businesses using Chapter Ads or brand pages.</li>
+            <li>Anyone who sends, receives or interacts with Chapter postcards.</li>
+            <li>Beta testers, waitlist members and invited guests.</li>
+          </ul>
+          <h3>Where these guidelines apply</h3>
+          <p>These guidelines apply to everything on Chapter, whether it is public, visible only to people who Turn your Chapter, or completely private. This includes profiles, couple names, bios, profile and cover photos, posts, memories, captions, comments, messages, reactions, postcards, letters, location check-ins, Explore activity, brand pages and ads.</p>
+          <div class="notice">
+            <p>A private Chapter is not exempt from these rules. Private content is still stored on Chapter servers, and Chapter will act on it when it is reported, when it is detected by our safety systems, or when the law requires it.</p>
+          </div>
+          <h3>How these guidelines relate to other policies</h3>
+          <p>These guidelines work alongside the Chapter <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>. If these guidelines and the Terms of Service conflict, the Terms of Service apply. Following these guidelines does not excuse a breach of any local law, and breaking the law on Chapter is a violation of these guidelines in itself.</p>
+          <h3>Our right to act</h3>
+          <p>Chapter may remove content or restrict accounts that are not specifically described here when they threaten the safety of our members, the integrity of the platform, or the trust our community depends on. Using loopholes, technical workarounds or careful wording to stay just outside a rule will be treated as breaking that rule.</p>
+        </section>
+        <section id="principles">
+          <h2>Core principles</h2>
+          <p>Every rule in this document comes from five principles. When a situation is not covered by a specific rule, Chapter will decide it using these principles.</p>
+          <ol>
+            <li><strong>Consent comes first.</strong> Nothing about another person is shared without their clear permission. This includes your own partner.</li>
+            <li><strong>Respect every relationship.</strong> Chapter welcomes couples of every background, culture, age (18 and above), orientation and relationship style. No couple is to be mocked, shamed or targeted for who they are.</li>
+            <li><strong>Be real.</strong> Chapter is built on genuine stories. Fake couples, fake accounts, fake engagement and deceptive content have no place here.</li>
+            <li><strong>Keep it safe.</strong> No content or behaviour that puts any person at risk of harm, online or offline, is allowed.</li>
+            <li><strong>Keep it legal.</strong> Chapter follows the laws of India and of every country where it operates. Illegal content and activity are removed and, where required, reported to the authorities.</li>
+          </ol>
+        </section>
+        <section id="accounts">
+          <h2>Accounts, eligibility and identity</h2>
+          <p>Each Chapter account belongs to one real couple, and both partners are responsible for everything that happens on it.</p>
+          <h3>Eligibility</h3>
+          <ul>
+            <li>Both partners must be at least 18 years old, or the age of majority in their country if that is higher.</li>
+            <li>Both partners must agree to these guidelines, the Terms of Service and the Privacy Policy.</li>
+            <li>Anyone previously banned from Chapter may not create, join or operate another account.</li>
+            <li>Anyone legally prohibited from using online services of this kind may not use Chapter.</li>
+          </ul>
+          <h3>Shared couple accounts</h3>
+          <ul>
+            <li>A Chapter account represents two real people in a real relationship. Both partners must know about the account and have agreed to be part of it.</li>
+            <li>Creating a couple account for someone without their knowledge, or adding a partner who has not agreed, is not allowed.</li>
+            <li>Both partners are jointly responsible for all content and activity on the account. A violation by one partner counts against the whole account. If only one partner committed the violation, Chapter may apply additional restrictions to that individual.</li>
+            <li>Each partner must keep their own login credentials secure. Sharing login access with anyone outside the couple is not allowed.</li>
+            <li>One person may not be part of more than one active couple account at the same time.</li>
+          </ul>
+          <h3>Authentic identity</h3>
+          <ul>
+            <li>Your couple name, photos and story must represent the two of you. Pen names and nicknames are allowed, as long as they are not used to deceive or impersonate.</li>
+            <li>Do not impersonate another person, couple, celebrity, brand, public figure or Chapter staff.</li>
+            <li>Do not create fake couples, fictional relationships presented as real, or accounts operated by bots.</li>
+            <li>Parody and fan accounts are only allowed if they are clearly labelled in the couple name and bio and do not mislead anyone.</li>
+            <li>Do not buy, sell, rent, trade or transfer Chapter accounts, couple names or Turns.</li>
+            <li>Do not misrepresent your age, location or relationship status to gain access to features or to mislead others.</li>
+          </ul>
+        </section>
+        <section id="privacy">
+          <h2>Privacy, consent and private content</h2>
+          <p>You may only share content that you have the right to share and that every identifiable person in it has agreed to. This rule applies to public, Turns-only and fully private Chapters alike.</p>
+          <h3>Private and intimate photos are never allowed</h3>
+          <p><strong>Do not upload private, intimate, nude, semi-nude or sexually suggestive photos or videos of yourself, your partner or anyone else, even if your Chapter is private and even if both partners agree.</strong> A private Chapter is a private space for your memories, not a private storage space for intimate media. The reasons are strict and non-negotiable:</p>
+          <ul>
+            <li>Relationships change. Content that is consensual today can become a weapon tomorrow.</li>
+            <li>Accounts can be compromised, devices can be lost, and screenshots can be taken.</li>
+            <li>Chapter cannot verify ongoing consent for intimate content after it is uploaded.</li>
+          </ul>
+          <p>Any intimate media found on Chapter, in any visibility setting, will be removed. See <a href="#nsfw">Section 5</a> for how this is enforced.</p>
+          <h3>Non-consensual intimate imagery (NCII)</h3>
+          <p>Sharing, threatening to share, or requesting intimate images of any person without their consent is a <strong>zero-tolerance violation</strong>. This includes so-called revenge content, leaked images, hidden-camera content, images obtained through hacking, and AI-generated or edited intimate images of a real person (deepfakes). The account will be permanently banned on the first offence, and Chapter will cooperate with law enforcement.</p>
+          <h3>Consent for everything you share</h3>
+          <ul>
+            <li><strong>Your partner.</strong> Do not post photos, messages, voice notes, letters or personal details of your partner that they have not agreed to share. Both partners have equal say over shared content.</li>
+            <li><strong>Other people.</strong> Do not post identifiable photos or videos of friends, family, strangers or ex-partners without their permission. Blur or crop people who have not agreed.</li>
+            <li><strong>Children.</strong> Be careful when sharing images of children, including your own. See <a href="#minors">Section 8</a>.</li>
+            <li><strong>Private conversations.</strong> Do not post screenshots of private chats, emails, calls or messages from anyone outside your couple without their consent.</li>
+            <li><strong>Recordings.</strong> Do not post audio or video recorded without the knowledge of the people in it.</li>
+          </ul>
+          <h3>Personal and sensitive information (doxxing)</h3>
+          <p>Do not share, or threaten to share, private information about any person, including yourself where it creates risk. This includes:</p>
+          <ul>
+            <li>Home addresses, exact live locations, or routines that reveal where someone can be found.</li>
+            <li>Phone numbers, personal email addresses or private social media handles.</li>
+            <li>Government ID numbers (such as Aadhaar, PAN or passport), bank details, card numbers or passwords.</li>
+            <li>Medical records, health information or legal records.</li>
+            <li>Workplace details shared to enable harassment.</li>
+            <li>Postcard delivery addresses belonging to other people.</li>
+          </ul>
+          <h3>Protecting your own privacy</h3>
+          <p>Chapter strongly recommends that you avoid posting your full home address, live real-time location, travel plans while away from home, or images showing ID cards, tickets with barcodes, keys or documents. Chapter is not responsible for harm caused by information you choose to share publicly.</p>
+        </section>
+        <section id="nsfw">
+          <h2>NSFW, nudity and sexual content</h2>
+          <p>Chapter is a romance platform, not an adult platform. Affection is welcome; nudity and sexual content are not allowed anywhere on Chapter, in any visibility setting, in any format, including photos, videos, captions, comments, messages, couple names, profile images, postcards and AI-generated media.</p>
+          <h3>Allowed</h3>
+          <ul>
+            <li>Hugging, cuddling, holding hands, a kiss.</li>
+            <li>Wedding, engagement, anniversary and date photos.</li>
+            <li>Swimwear or beachwear in a normal setting such as a beach or pool.</li>
+            <li>Romantic captions and love letters.</li>
+            <li>Breastfeeding, childbirth and medical content shared in a non-sexual, educational way.</li>
+            <li>Artistic, historical or educational nudity (such as paintings or sculptures) with clear context.</li>
+            <li>General, respectful discussion of relationships and intimacy.</li>
+          </ul>
+          <h3>Not allowed</h3>
+          <ul>
+            <li>Sexual acts, simulated sexual acts or sexual touching.</li>
+            <li>Full or partial nudity, including exposed genitals, buttocks or female nipples.</li>
+            <li>Lingerie, underwear or swimwear photos posed in a sexual way, or focused on body parts.</li>
+            <li>Sexually explicit text, sexual role-play, erotic stories or graphic descriptions of sex.</li>
+            <li>See-through clothing that reveals nudity, or nudity hidden only by emojis, blur or stickers.</li>
+            <li>Sex toys, fetish or kink content, and sexual product promotion.</li>
+            <li>Requests for nudes, sexual favours or sexual services.</li>
+          </ul>
+          <h3>Additional rules</h3>
+          <ul>
+            <li><strong>No sexual solicitation.</strong> Offering, requesting or advertising sex, escort services, paid adult content, "premium" content, cam shows or links to adult platforms (such as OnlyFans or similar) is prohibited.</li>
+            <li><strong>No sexualised harassment.</strong> Unwanted sexual comments, sexual messages, or sexual remarks on another couple's content are treated as harassment under <a href="#harassment">Section 6</a>.</li>
+            <li><strong>No sexualised AI content.</strong> Using AI or editing tools to create nude, sexual or suggestive images of any real person, including your partner, is prohibited.</li>
+            <li><strong>No workarounds.</strong> Coded language, emojis, cropping, filters, partial censoring or links that lead to sexual content are treated as sexual content.</li>
+          </ul>
+          <h3>How NSFW violations are handled</h3>
+          <table class="grid cols-2" role="table">
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Violation</th><th role="columnheader" scope="col">First action</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Suggestive content that crosses the line (for example, a posed lingerie photo)</th>
+                <td role="cell" data-label="First action"><span>Content removed and a warning issued.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Nudity or sexually explicit content between consenting adults, including in a private Chapter</th>
+                <td role="cell" data-label="First action"><span>Content removed and a strike issued.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Sexual solicitation, adult service promotion or links to adult platforms</th>
+                <td role="cell" data-label="First action"><span>Content removed, strike issued, and the account may be suspended.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Non-consensual intimate imagery, deepfakes or sextortion</th>
+                <td role="cell" data-label="First action"><span>Permanent ban and report to law enforcement.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Any sexual content involving a minor</th>
+                <td role="cell" data-label="First action"><span>Permanent ban, report to law enforcement and relevant child protection authorities.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="harassment">
+          <h2>Harassment, bullying, hate and threats</h2>
+          <p>Every couple on Chapter has the right to share their story without being attacked. Harassment, hate and threats are prohibited in posts, comments, messages, couple names, postcards and any other feature.</p>
+          <h3>Harassment and bullying</h3>
+          <p>The following are not allowed:</p>
+          <ul>
+            <li>Insulting, mocking, shaming or degrading any person or couple, including comments on their appearance, body, relationship, age gap, income, caste, culture or choices.</li>
+            <li>Repeated unwanted contact, including comments or messages after someone has asked you to stop, or after they have blocked or Unturned you.</li>
+            <li>Creating new accounts to contact someone who has blocked you.</li>
+            <li>Organising or encouraging others to target, mass-report or pile on a person or couple (brigading).</li>
+            <li>Stalking, monitoring or tracking another member's activity or location to intimidate them.</li>
+            <li>Posting content about a former partner to humiliate, expose or pressure them.</li>
+            <li>Sharing content designed to break up a couple, spread rumours about infidelity, or damage a relationship.</li>
+            <li>Unwanted sexual comments or advances (see <a href="#nsfw">Section 5</a>).</li>
+          </ul>
+          <h3>Hate speech</h3>
+          <p>Chapter does not allow content that attacks, dehumanises, excludes or calls for harm against people based on a protected characteristic. Protected characteristics include race, ethnicity, national origin, caste, religion, sex, gender, gender identity, sexual orientation, disability, serious illness, age and relationship type (including interfaith, intercaste, inter-racial, same-sex, long-distance and age-gap relationships). This includes slurs, harmful stereotypes, hateful symbols, and content that praises or supports hate groups.</p>
+          <h3>Threats and intimidation</h3>
+          <p>The following are not allowed:</p>
+          <ul>
+            <li>Threats of violence, physical harm, or harm to property, family or pets.</li>
+            <li>Threats to leak private content or information (see <a href="#privacy">Section 4</a>).</li>
+            <li>Blackmail, extortion or sextortion of any kind.</li>
+            <li>Wishing or celebrating death, serious illness or harm to a person or couple.</li>
+          </ul>
+          <p>Credible threats of violence and any form of extortion result in an <strong>immediate permanent ban</strong> and may be reported to law enforcement.</p>
+          <h3>Abusive relationships and coercive control</h3>
+          <p>Chapter must never be used to control, monitor or pressure a partner. Forcing a partner to share passwords, using the shared account to track their location or activity without consent, or using Chapter content to threaten or manipulate them is prohibited.</p>
+          <p>If you feel unsafe in your relationship, contact local emergency services or a domestic violence helpline, and contact Chapter safety support for help securing or separating your account (see <a href="#breakups">Section 12</a>).</p>
+        </section>
+        <section id="violence">
+          <h2>Violence, self-harm and dangerous content</h2>
+          <p>Content that promotes, glorifies or depicts serious harm to people or animals is not allowed on Chapter.</p>
+          <h3>Violence and graphic content</h3>
+          <ul>
+            <li>Do not post content that depicts, promotes or glorifies violence, including domestic violence, physical assault, torture or killing.</li>
+            <li>Do not post graphic or gory content such as severe injuries, dead bodies or medical gore, unless it is clearly educational, non-sensational and appropriately framed. Chapter may still remove or limit such content.</li>
+            <li>Do not post content that depicts or encourages cruelty to animals.</li>
+            <li>Do not support, praise or represent terrorist organisations, violent extremist groups, organised criminal groups or mass-violence events.</li>
+          </ul>
+          <h3>Self-harm and suicide</h3>
+          <ul>
+            <li>Do not post content that encourages, promotes, instructs or glorifies suicide, self-harm or eating disorders.</li>
+            <li>Do not mock or encourage anyone who expresses thoughts of self-harm.</li>
+            <li>Sharing personal experiences of recovery in a supportive, non-graphic way is allowed.</li>
+            <li>If Chapter becomes aware that a member may be at risk, Chapter may limit the content and share support resources with that member. In an emergency, Chapter may contact local emergency services.</li>
+          </ul>
+          <div class="notice">
+            <p>If you or someone you know is in immediate danger, contact local emergency services right away. In India, dial <strong>112</strong>.</p>
+          </div>
+          <h3>Dangerous acts and challenges</h3>
+          <ul>
+            <li>Do not post content that encourages dangerous stunts, challenges or pranks that could cause serious injury.</li>
+            <li>Do not share instructions for making weapons, explosives or harmful substances.</li>
+            <li>Do not post content that encourages reckless driving, drunk driving or other behaviour that endangers others.</li>
+          </ul>
+        </section>
+        <section id="minors">
+          <h2>Minors and child safety</h2>
+          <p>Chapter has <strong>zero tolerance</strong> for any content or behaviour that sexualises, exploits or endangers a minor. A minor is anyone under 18 years of age.</p>
+          <h3>Strictly prohibited</h3>
+          <ul>
+            <li>Any child sexual abuse material (CSAM), real, drawn, animated or AI-generated.</li>
+            <li>Any sexualised, suggestive or nude image of a minor, including in bath, swim or changing settings.</li>
+            <li>Grooming, or any attempt to contact, befriend or build trust with a minor for sexual or exploitative purposes.</li>
+            <li>Content that promotes child marriage or romantic or sexual relationships involving a minor.</li>
+            <li>Anyone under 18 creating, joining or operating a Chapter account.</li>
+          </ul>
+          <p>Any of these results in an immediate permanent ban of every associated account, preservation of the relevant data, and a report to law enforcement and the appropriate child protection authorities. <strong>These violations cannot be appealed.</strong></p>
+          <h3>Sharing photos of your own children</h3>
+          <p>Couples may share family moments that include their children, but must follow these rules:</p>
+          <ul>
+            <li>Children must be fully clothed and shown in a non-sexual context.</li>
+            <li>Do not post images that reveal a child's school, school uniform crest, home address or daily routine.</li>
+            <li>Do not post content that humiliates, endangers or mocks a child.</li>
+            <li>Chapter recommends sharing family photos only in a private or Turns-only Chapter.</li>
+          </ul>
+          <p>Chapter may remove any content involving minors that it considers unsafe, even if it does not break a specific rule above.</p>
+        </section>
+        <section id="illegal">
+          <h2>Illegal activity, scams, spam and platform manipulation</h2>
+          <p>Chapter must not be used to break the law, deceive people, or artificially manipulate the platform.</p>
+          <h3>Illegal and regulated goods and activities</h3>
+          <p>Do not use Chapter to buy, sell, trade, promote or facilitate:</p>
+          <ul>
+            <li>Illegal drugs, or the misuse of prescription drugs.</li>
+            <li>Weapons, ammunition, explosives or their parts.</li>
+            <li>Alcohol, tobacco or vaping products, except by verified brands through approved Chapter Ads within legal limits.</li>
+            <li>Gambling, betting or lottery services that are illegal in your region.</li>
+            <li>Stolen goods, counterfeit products, fake documents or forged identities.</li>
+            <li>Human trafficking, forced labour or commercial sexual services.</li>
+            <li>Any other activity that is illegal where you or the recipient live.</li>
+          </ul>
+          <p>Posting about a legal drink on a date night is fine. Selling or promoting the product is not.</p>
+          <h3>Scams and fraud</h3>
+          <ul>
+            <li>Romance scams, catfishing or building fake relationships to obtain money, gifts or personal information.</li>
+            <li>Phishing, or links designed to steal passwords, OTPs or payment details.</li>
+            <li>Investment, crypto, job or giveaway schemes that are fake or misleading.</li>
+            <li>Pretending to be Chapter staff or Chapter support.</li>
+            <li>Requesting money from other members through comments or messages.</li>
+          </ul>
+          <div class="notice">
+            <p>Chapter will never ask for your password or OTP. Anyone who does is attempting fraud and must be reported.</p>
+          </div>
+          <h3>Spam</h3>
+          <ul>
+            <li>Posting repetitive, unsolicited or irrelevant content, comments or messages.</li>
+            <li>Mass-messaging couples, or posting the same comment across many Chapters.</li>
+            <li>Unapproved commercial promotion, affiliate links or referral codes on personal couple accounts.</li>
+            <li>Misleading links, clickbait or redirects.</li>
+          </ul>
+          <h3>Platform manipulation</h3>
+          <ul>
+            <li>Buying, selling or exchanging Turns, reactions, comments or views.</li>
+            <li>Using bots, scripts, automation or third-party tools to Turn, Unturn, react, comment or message.</li>
+            <li>Running multiple accounts to inflate engagement or avoid enforcement.</li>
+            <li>Turn and Unturn cycling to attract attention.</li>
+            <li>Scraping, crawling or harvesting data from Chapter.</li>
+            <li>Exploiting bugs, security flaws or features in ways they were not intended. Security issues must be reported responsibly to Chapter instead.</li>
+            <li>Interfering with Chapter servers, apps or services, or attempting to access other accounts.</li>
+          </ul>
+        </section>
+        <section id="misinformation">
+          <h2>Misinformation and intellectual property</h2>
+          <h3>Harmful misinformation</h3>
+          <p>Do not post false or misleading content that can cause real-world harm, including:</p>
+          <ul>
+            <li>False health or medical claims, such as fake cures or dangerous remedies.</li>
+            <li>Manipulated photos, videos or audio (including deepfakes) presented as real in order to deceive.</li>
+            <li>False claims about another person or couple intended to damage their reputation.</li>
+            <li>False information about emergencies, disasters or public safety.</li>
+            <li>Content designed to mislead people about elections or civic processes.</li>
+          </ul>
+          <p>AI-generated or heavily edited content that could be mistaken for real must be clearly labelled as such.</p>
+          <h3>Intellectual property</h3>
+          <p>Only post content that you created or have the right to use.</p>
+          <ul>
+            <li>Do not post photos, videos, artwork, music or writing owned by someone else without permission or a valid licence.</li>
+            <li>Do not use another brand's name, logo or trademark in a way that confuses people about who you are.</li>
+            <li>Credit photographers and creators where appropriate. Credit alone does not give you the right to use someone else's work.</li>
+            <li>Do not sell counterfeit goods or promote piracy.</li>
+          </ul>
+          <p>If you believe your copyright or trademark has been infringed on Chapter, submit a takedown request through the support channels listed in <a href="#contact">Section 16</a>. Repeated infringement will result in account suspension or a ban. Knowingly filing false takedown requests is itself a violation of these guidelines.</p>
+        </section>
+        <section id="features">
+          <h2>Rules for specific features</h2>
+          <p>The rules in every other section apply to all Chapter features. The following additional rules apply to specific features.</p>
+          <h3>Couple profiles</h3>
+          <ul>
+            <li>Couple names, bios, profile photos and cover photos must follow every rule in these guidelines and must be suitable for all audiences, because they are visible to people who search for or view your Chapter.</li>
+            <li>Couple names must not contain slurs, sexual terms, impersonation, links, phone numbers or advertising.</li>
+          </ul>
+          <h3>Turns, comments and reactions</h3>
+          <ul>
+            <li>Turn couples whose story you genuinely want to follow. Mass-Turning, Turn-for-Turn schemes and automated Turning are prohibited.</li>
+            <li>Respect a couple's decision to remove your comment, block you or Unturn you. Do not retaliate or try to contact them another way.</li>
+            <li>Comments must be relevant and respectful. Comments containing unsolicited relationship criticism, comparisons intended to shame, or attempts to start conflict between partners will be removed.</li>
+          </ul>
+          <h3>Messages</h3>
+          <ul>
+            <li>Messages are private but are still covered by these guidelines. Reported messages will be reviewed.</li>
+            <li>Do not send unsolicited sexual content, links, promotions or repeated messages to couples who have not engaged with you.</li>
+          </ul>
+          <h3>Postcards and letters</h3>
+          <ul>
+            <li>Postcards and letters are physical items that reach a real home. They must contain no nudity, sexual content, threats, hate, harassment, or private information about third parties.</li>
+            <li>Do not use postcards to contact a person who has blocked you, an ex-partner who has not consented to contact, or anyone you are legally prohibited from contacting.</li>
+            <li>Only enter delivery addresses you are authorised to use. Never share a recipient's address with anyone else.</li>
+            <li>Chapter may refuse to print or send any postcard or letter that breaks these guidelines, without a refund where the violation is serious.</li>
+          </ul>
+          <h3>Explore, places and check-ins</h3>
+          <ul>
+            <li>Reviews, tags and posts about cafes, restaurants and places must be honest and based on real experiences.</li>
+            <li>Do not post fake reviews, paid reviews that are not disclosed, or content intended to damage a business unfairly.</li>
+            <li>Do not tag or reveal the live location of another couple without their consent.</li>
+          </ul>
+          <h3>Brands, businesses and Chapter Ads</h3>
+          <ul>
+            <li>Brands must complete Chapter business verification before creating a brand page or running ads.</li>
+            <li>All ads are subject to automated checks and manual review, and must follow these guidelines and the Chapter Advertising Policy.</li>
+            <li>Ads must not contain sexual content, misleading claims, prohibited products, discriminatory targeting, or content that exploits relationship insecurity, body image or loneliness.</li>
+            <li>Paid partnerships and sponsored posts by couples must be clearly disclosed (for example, with a "Paid partnership" or "Ad" label).</li>
+            <li>Brands that violate these rules may have their ads rejected, their page restricted, their wallet balance frozen pending review, or their account banned.</li>
+          </ul>
+        </section>
+        <section id="breakups">
+          <h2>Breakups, relationship changes and shared memories</h2>
+          <p>When a relationship ends, both partners keep equal rights over the shared Chapter, and neither partner may use it to harm the other.</p>
+          <h3>Rules during and after a separation</h3>
+          <ul>
+            <li>Neither partner may post new content about the other, edit shared memories to humiliate the other, or use the account to expose private moments.</li>
+            <li>Neither partner may delete the shared Chapter, remove the other partner, or change the login details to lock the other partner out without following the separation process below.</li>
+            <li>Content from the shared Chapter must not be downloaded and reposted elsewhere to embarrass, threaten or pressure a former partner.</li>
+            <li>Using shared memories to blackmail or threaten a former partner is treated as extortion and results in a permanent ban.</li>
+          </ul>
+          <h3>Separation process</h3>
+          <ol>
+            <li>Either partner requests a separation from account settings or by contacting Chapter support.</li>
+            <li>The other partner is notified and the shared Chapter is set to private and locked for new posts.</li>
+            <li>Each partner may request a personal export of shared memories during a set window (for example, 30 days).</li>
+            <li>At the end of the window, the shared Chapter is archived or deleted, according to what both partners choose. If they disagree, the Chapter is archived and hidden, and neither partner can make it visible again.</li>
+          </ol>
+          <h3>Safety separations</h3>
+          <p>If a partner reports that they are at risk of abuse, stalking or coercion, Chapter will prioritise their safety. Chapter may immediately remove the other partner's access, hide the Chapter, preserve evidence and skip the normal notification steps where notifying would put the reporting partner at risk.</p>
+        </section>
+        <section id="reporting">
+          <h2>Reporting violations</h2>
+          <p>If you see something that breaks these guidelines, report it. Reports are confidential, and the couple you report will not be told who reported them.</p>
+          <h3>How to report</h3>
+          <ol>
+            <li>Tap the menu (three dots) on the post, comment, message, profile or ad.</li>
+            <li>Select <strong>Report</strong> and choose the reason that fits best.</li>
+            <li>Add any details or context that will help the review team.</li>
+            <li>Submit the report. You can track its status in your account's Support section.</li>
+          </ol>
+          <p>For urgent safety issues, such as intimate images shared without consent, threats, or anything involving a minor, also email Chapter safety support directly (see <a href="#contact">Section 16</a>). These reports are prioritised.</p>
+          <h3>What happens after a report</h3>
+          <ul>
+            <li>Every report is reviewed by Chapter's safety systems, and reports that need judgement are reviewed by a person.</li>
+            <li>Reports involving minors, non-consensual intimate imagery, threats or self-harm are reviewed first.</li>
+            <li>You will be notified when a decision is made. To protect the privacy of the reported couple, Chapter may not share the exact action taken.</li>
+          </ul>
+          <h3>Protecting yourself</h3>
+          <p>You can always block or Unturn a couple, remove comments on your posts, or set your Chapter to private while a report is reviewed.</p>
+          <h3>Misuse of reporting</h3>
+          <p>Filing false, malicious or bulk reports to get a couple removed, or encouraging others to mass-report, is a violation of these guidelines and will result in enforcement against the reporting account.</p>
+        </section>
+        <section id="enforcement">
+          <h2>Enforcement: warnings, strikes, suspensions and bans</h2>
+          <p>Chapter enforces these guidelines through a progressive system: warnings for minor issues, strikes for clear violations, and suspension or a permanent ban for repeated or severe violations. Enforcement applies to the whole couple account, and the most serious violations skip straight to a permanent ban.</p>
+          <h3>Severity levels</h3>
+          <table class="grid cols-3" role="table">
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Severity</th><th role="columnheader" scope="col">Examples</th><th role="columnheader" scope="col">First action</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Low</th>
+                <td role="cell" data-label="Examples"><span>Mildly suggestive photo, off-topic or repetitive comments, unlabelled edited content, minor spam, a couple name that breaks profile rules.</span></td>
+                <td role="cell" data-label="First action"><span>Content removed and a <strong>warning</strong>.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Medium</th>
+                <td role="cell" data-label="Examples"><span>Nudity or sexual content in any Chapter, harassment, hate speech, sharing someone's photo without consent, undisclosed promotion, fake engagement, impersonation.</span></td>
+                <td role="cell" data-label="First action"><span>Content removed and a <strong>strike</strong>.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">High</th>
+                <td role="cell" data-label="Examples"><span>Sexual solicitation, doxxing, repeated harassment after a warning, scams, sale of regulated goods, coordinated manipulation, credible self-harm encouragement.</span></td>
+                <td role="cell" data-label="First action"><span>Content removed, <strong>strike</strong> and an immediate <strong>suspension</strong> of up to 30 days.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Critical</th>
+                <td role="cell" data-label="Examples"><span>Any content sexualising a minor, non-consensual intimate imagery, deepfakes of real people, sextortion or blackmail, credible threats of violence, terrorism, human trafficking, ban evasion.</span></td>
+                <td role="cell" data-label="First action"><span><strong>Permanent ban</strong> and, where required, a report to law enforcement.</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>What is considered a warning</h3>
+          <p>A warning is a formal notice that content broke the guidelines, but the violation was minor, unintentional, or a first occurrence of a low-severity issue. When you receive a warning:</p>
+          <ul>
+            <li>The content is removed or hidden, and you are told which rule it broke.</li>
+            <li>No features are restricted.</li>
+            <li>The warning stays on the account for <strong>90 days</strong>.</li>
+            <li><strong>Three warnings within 90 days automatically become one strike.</strong></li>
+          </ul>
+          <h3>Strikes and their consequences</h3>
+          <p>A strike is issued for a clear violation, or for repeating a violation after a warning. Each strike stays active for <strong>12 months</strong> from the date it was issued.</p>
+          <table class="grid cols-2" role="table">
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Active strikes</th><th role="columnheader" scope="col">Consequence</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">1 strike</th>
+                <td role="cell" data-label="Consequence"><span>Posting, commenting, messaging and sending postcards restricted for 24 hours.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">2 strikes</th>
+                <td role="cell" data-label="Consequence"><span>All posting and interaction features restricted for 7 days, and the Chapter removed from Explore and recommendations for 30 days.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">3 strikes</th>
+                <td role="cell" data-label="Consequence"><span>Account suspended for 30 days. The couple can log in to view and export their memories but cannot post or interact.</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">4 strikes</th>
+                <td role="cell" data-label="Consequence"><span>Permanent ban.</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>When a permanent ban will happen</h3>
+          <p>A couple account will be permanently banned when any of the following occurs:</p>
+          <ul>
+            <li>Four active strikes within any 12-month period.</li>
+            <li>A single critical-severity violation, with no prior warning required.</li>
+            <li>Creating or using another account to avoid a suspension or ban (ban evasion).</li>
+            <li>Returning to the same high-severity behaviour after a suspension has ended.</li>
+            <li>A partner under 18 is found on the account.</li>
+            <li>Chapter is required to do so by law or a court order.</li>
+          </ul>
+          <h3>What a ban means</h3>
+          <ul>
+            <li>Both partners lose access to the account and all its features, including the Together subscription and any postcards not yet dispatched.</li>
+            <li>Neither partner may create, join or operate a new Chapter account. In cases where only one partner was responsible, the other partner may apply through the appeal process to be allowed a new account.</li>
+            <li>Content may be retained for a limited period where needed for legal reasons, safety investigations or an appeal, as described in the Privacy Policy.</li>
+            <li>Refunds for paid features are handled according to the Terms of Service. Accounts banned for critical violations are not eligible for refunds.</li>
+          </ul>
+          <h3>Additional enforcement tools</h3>
+          <p>Chapter may also, at its discretion:</p>
+          <ul>
+            <li>Add a sensitive content screen to content instead of removing it.</li>
+            <li>Limit a Chapter's reach in Explore and recommendations.</li>
+            <li>Restrict a single feature, such as comments or postcards, without affecting the rest of the account.</li>
+            <li>Require identity or age verification before restoring access.</li>
+            <li>Freeze a brand's ad wallet balance while an investigation is ongoing.</li>
+          </ul>
+          <p>Chapter decides enforcement based on the severity of the content, the intent behind it, the account's history and the risk of real-world harm. Chapter may apply a stronger action than the default in this section when the situation requires it.</p>
+        </section>
+        <section id="appeals">
+          <h2>Appeals, disputes and account recovery</h2>
+          <p>If you believe Chapter made a mistake, you can appeal any warning, strike, content removal, suspension or ban within <strong>30 days</strong> of receiving the notice, except where stated below.</p>
+          <h3>How to appeal a decision</h3>
+          <ol>
+            <li>Open the enforcement notice in the app (Settings, then Account Status) or in the email you received.</li>
+            <li>Select <strong>Appeal this decision</strong>. If you cannot log in, email Chapter support from the email address registered to the account (see <a href="#contact">Section 16</a>).</li>
+            <li>Explain clearly why you believe the decision was wrong. Include any context, such as consent from the people in the content, proof of ownership, or evidence that your account was compromised.</li>
+            <li>Submit the appeal once. Submitting duplicate appeals does not speed up review and may delay it.</li>
+            <li>A different reviewer from the one who made the original decision will review your appeal.</li>
+            <li>Chapter aims to respond within <strong>7 business days</strong> for warnings, strikes and content removals, and within <strong>14 business days</strong> for suspensions and bans.</li>
+          </ol>
+          <h3>Possible outcomes</h3>
+          <dl class="deftable">
+            <div>
+              <dt>Appeal accepted</dt>
+              <dd>The content is restored where possible, the warning or strike is removed from your record, and any restriction is lifted.</dd>
+            </div>
+            <div>
+              <dt>Appeal partly accepted</dt>
+              <dd>The penalty is reduced, for example from a strike to a warning.</dd>
+            </div>
+            <div>
+              <dt>Appeal rejected</dt>
+              <dd>The original decision stands and the reason is explained.</dd>
+            </div>
+          </dl>
+          <h3>Second review</h3>
+          <p>If your appeal for a suspension or ban is rejected, you may request one final second review within <strong>14 days</strong> of the appeal decision. A senior member of the Chapter Trust and Safety team will make the final decision. No further appeals are accepted after the second review.</p>
+          <h3>Decisions that cannot be appealed</h3>
+          <p>Bans for child sexual abuse material or the sexual exploitation of minors cannot be appealed. Decisions that Chapter is legally required to make, such as under a court order, can only be challenged through the relevant legal process.</p>
+          <h3>Disputes between partners</h3>
+          <p>If you and your partner disagree about shared content, for example one partner wants a memory removed and the other does not:</p>
+          <ol>
+            <li>Raise it with your partner first, using the in-app option to request removal of a shared post.</li>
+            <li>If you cannot agree, contact Chapter support and select <strong>Partner content dispute</strong>.</li>
+            <li>Chapter will hide the disputed content while the request is reviewed.</li>
+            <li><strong>Where a partner withdraws consent to content that shows them, Chapter will side with the partner who wants it removed.</strong> Consent can be withdrawn at any time.</li>
+          </ol>
+          <h3>Disputes with other couples or brands</h3>
+          <p>If another couple or brand is posting content about you, using your work, or making false claims about you, report the content (<a href="#reporting">Section 13</a>). If the report is closed and you disagree, reply to the decision notice to request a review, following the same appeal steps above.</p>
+          <h3>Recovering a compromised account</h3>
+          <p>If your account was hacked or accessed without your permission:</p>
+          <ol>
+            <li>Use <strong>Forgot password</strong> to reset your login immediately, and log out of all devices from Settings.</li>
+            <li>Contact Chapter support and select <strong>My account was compromised</strong>.</li>
+            <li>Verify ownership using the registered email or phone number, and any additional verification Chapter requests.</li>
+            <li>Once ownership is confirmed, Chapter will help secure the account and review any activity that happened during the compromise.</li>
+            <li><strong>Warnings and strikes caused by an attacker will be removed</strong> if Chapter can confirm the account was compromised at the time.</li>
+          </ol>
+          <h3>Recovering good standing</h3>
+          <ul>
+            <li>Warnings expire after 90 days and strikes expire after 12 months, as long as no new violations occur.</li>
+            <li>Once a suspension ends, all features are restored. Any strikes still active remain on the record until they expire.</li>
+            <li>An account with no active warnings or strikes is in good standing and has full access to every feature, including Explore placement and recommendations.</li>
+            <li>You can check your account's standing at any time in Settings, under Account Status.</li>
+          </ul>
+        </section>
+        <section id="contact">
+          <h2>Law enforcement, changes and contact</h2>
+          <h3>Cooperation with law enforcement</h3>
+          <p>Chapter complies with the laws of India, including the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, and with applicable laws in other countries where it operates.</p>
+          <ul>
+            <li>Chapter responds to valid legal requests from government and law enforcement agencies, and reviews every request to make sure it is lawful and limited to what is necessary.</li>
+            <li>Chapter may preserve account data and report content to the authorities when there is a risk of serious harm, child exploitation, terrorism or a threat to life.</li>
+            <li>Content showing a person in a state of nudity or a sexual act without their consent is removed within 24 hours of a complaint from that person or someone acting on their behalf.</li>
+          </ul>
+          <h3>Grievance Officer</h3>
+          <p>In line with the IT Rules, 2021, members in India may raise complaints with the Chapter Grievance Officer. Complaints are acknowledged within 24 hours and resolved within 15 days.</p>
+          <dl class="fill">
+            <div>
+              <dt>Name</dt>
+              <dd>Abu Sohel Biswas</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:sohel.biswas@hallucinatelabs.com">sohel.biswas@hallucinatelabs.com</a></dd>
+            </div>
+            <div>
+              <dt>Registered address</dt>
+              <dd>Ecospace Business Park Premises, Block 4A 5th Floor, New Town Action Area II, Rajarhat West-Bengal - 700156</dd>
+            </div>
+          </dl>
+          <h3>Changes to these guidelines</h3>
+          <p>Chapter may update these guidelines as the platform, the law and our community change. Material changes will be announced in the app or by email at least 7 days before they take effect, except where an immediate change is required for safety or legal reasons. Continuing to use Chapter after a change takes effect means you accept the updated guidelines.</p>
+          <p>Chapter exists so that couples can keep their story safe. Thank you for helping us keep it a place built on love, trust and respect.</p>
+        </section>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="f-row">
+        <div class="f-brand">
+          <a href="index.html" class="f-logo" aria-label="Chapter home"><svg class="logo" aria-hidden="true"><use href="#chapter-logo" /></svg></a>
+          <address class="f-addr"><b>Infinity BenchMark</b>Unit 802 &amp; 803, Street Number 25, GP Block,<br />Sector&nbsp;V, Salt Lake, Kolkata, West Bengal 700091</address>
+        </div>
+        <nav class="f-links" aria-label="Company">
+          <a href="careers.html">Careers</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="guidelines.html" aria-current="page">Community guidelines</a>
+        </nav>
+        <div class="socials">
+          <a
+            href="https://www.instagram.com/joinchapter.app/"
+            aria-label="Instagram"
+            ><svg
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="currentColor"
+            >
+              <path
+                d="M7.75 2C4.57 2 2 4.57 2 7.75v8.5C2 19.43 4.57 22 7.75 22h8.5C19.43 22 22 19.43 22 16.25v-8.5C22 4.57 19.43 2 16.25 2h-8.5zm0 1.8h8.5a3.95 3.95 0 0 1 3.95 3.95v8.5a3.95 3.95 0 0 1-3.95 3.95h-8.5A3.95 3.95 0 0 1 3.8 16.25v-8.5A3.95 3.95 0 0 1 7.75 3.8zm8.9 1.35a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.8A3.2 3.2 0 1 1 8.8 12 3.2 3.2 0 0 1 12 8.8z"
+              /></svg
+          ></a>
+          <a
+            href="https://www.linkedin.com/company/mychapterapp"
+            aria-label="LinkedIn"
+            ><svg
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="currentColor"
+            >
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              /></svg
+          ></a>
+        </div>
+      </div>
+      <p class="f-note">&copy; 2026 Hallucinate Labs Pvt. Ltd.</p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        /* on phones the contents list starts folded */
+        const toc = document.querySelector(".toc");
+        const phone = matchMedia("(max-width: 900px)");
+        const fold = () => (phone.matches ? toc.removeAttribute("open") : toc.setAttribute("open", ""));
+        fold();
+        phone.addEventListener("change", fold);
+        toc.addEventListener("click", (e) => {
+          if (e.target.closest("a") && phone.matches) toc.removeAttribute("open");
+        });
+
+        /* the contents list marks the section you are reading */
+        const links = [...toc.querySelectorAll("a")];
+        const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+        if (!("IntersectionObserver" in window) || !sections.length) return;
+        const seen = new Set();
+        const mark = () => {
+          /* at the very bottom the last section is the one being read, even if it is short */
+          const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+          const cur = atEnd ? sections[sections.length - 1] : sections.find((s) => seen.has(s.id));
+          links.forEach((a) => a.classList.toggle("on", !!cur && a.getAttribute("href") === "#" + cur.id));
+          const on = toc.querySelector("a.on");
+          if (on && !phone.matches && toc.scrollHeight > toc.clientHeight) {
+            const a = on.getBoundingClientRect(), b = toc.getBoundingClientRect();
+            if (a.top < b.top) toc.scrollTop -= b.top - a.top + 12;
+            else if (a.bottom > b.bottom) toc.scrollTop += a.bottom - b.bottom + 12;
+          }
+        };
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => (en.isIntersecting ? seen.add(en.target.id) : seen.delete(en.target.id)));
+            mark();
+          },
+          { rootMargin: "-96px 0px -65% 0px" }
+        );
+        sections.forEach((s) => io.observe(s));
+        addEventListener("scroll", mark, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

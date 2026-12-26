@@ -6,979 +6,908 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Privacy Policy — chapter</title>
+    <title>Privacy Policy · Chapter</title>
     <meta
       name="description"
       content="What Chapter collects, why we process it, and the rights you hold over it."
     />
-    <meta name="theme-color" content="#FBFBFB" />
+    <meta name="theme-color" content="#fff6f8" />
     <link rel="icon" type="image/x-icon" href="./assets/logo/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400&family=Caveat:wght@500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
       rel="stylesheet"
     />
     <style>
-      /* colours matched to the Chapter app theme (same tokens as index.html) */
       :root {
-        /* light theme */
-        --paper: #fbfbfb;      /* backgroundColor */
-        --paper-2: #f6f6f6;    /* navbarBackground — notice and contact panels */
-        --sheet: #ffffff;      /* cardColor — the document sheet */
-        --ink: #1c1c1c;        /* primary — headings, emphasis */
-        --text: #4d4d4d;       /* text */
-        --body: #3a3a3a;       /* long-form reading copy, a step darker than text */
-        --caption: #6a6a6a;    /* caption */
-        --icon: #7e7e7e;       /* appIcons — rules, bullets, active marker */
-        --line: #e4e4e4;       /* stroke */
-
-        /* dark theme */
-        --dark-deep: #262626;  /* sheetBackground — footer */
-        --on-dark: #ffffff;    /* text on dark */
-
-        /* the one accent */
-        --pink: #ffccdb;       /* mineMsg */
-
+        --cream: #fff6f8;
+        --cream-2: #fdecef;
+        --paper: #fff;
+        --blush: #fde4ea;
+        --rose: #c45577;
+        --rose-dark: #ab4566;
+        --ink: #3b2a30;
+        --text: #5a454c;
+        --muted: #8f7a80;
+        --line: rgba(59, 42, 48, 0.12);
         --serif: "Instrument Serif", Georgia, serif;
         --sans: "DM Sans", system-ui, -apple-system, sans-serif;
-        --hand: "Caveat", cursive;
-        --pad: clamp(1.35rem, 5vw, 6.5rem);
-        --air: clamp(5rem, 13vh, 10rem);
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
-        --crumple: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27700%27%20height%3D%27700%27%3E%3Cfilter%20id%3D%27c%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.0075%27%20numOctaves%3D%275%27%20seed%3D%2714%27%20result%3D%27t%27%2F%3E%3CfeDiffuseLighting%20in%3D%27t%27%20lighting-color%3D%27%23fff%27%20surfaceScale%3D%272.2%27%3E%3CfeDistantLight%20azimuth%3D%2748%27%20elevation%3D%2760%27%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%27700%27%20height%3D%27700%27%20filter%3D%27url%28%2523c%29%27%2F%3E%3C%2Fsvg%3E");
-        --grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27300%27%20height%3D%27300%27%3E%3Cfilter%20id%3D%27f%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.9%27%20numOctaves%3D%274%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27saturate%27%20values%3D%270%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27300%27%20height%3D%27300%27%20filter%3D%27url%28%2523f%29%27%20opacity%3D%270.55%27%2F%3E%3C%2Fsvg%3E");
+        --pad: clamp(1.2rem, 5vw, 4rem);
+        --wrap: 1160px;
       }
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
-        -webkit-font-smoothing: antialiased;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
       }
       body {
-        background: var(--paper);
+        background: var(--cream);
         color: var(--text);
         font-family: var(--sans);
-        font-weight: 300;
         font-size: 16px;
-        overflow-x: clip;
-      }
-      img {
-        display: block;
-        max-width: 100%;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
       a {
         color: inherit;
         text-decoration: none;
       }
-      button {
-        font: inherit;
-        border: 0;
-        background: none;
-        cursor: pointer;
-        color: inherit;
-      }
       ::selection {
-        background: var(--pink);
+        background: var(--blush);
         color: var(--ink);
       }
       :focus-visible {
-        outline: 1.5px solid var(--icon);
-        outline-offset: 4px;
+        outline: 2px solid var(--rose);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .logo {
+        display: block;
+        width: auto;
+        aspect-ratio: 1806 / 756;
+        fill: currentColor;
+      }
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        z-index: 100;
+        padding: 0.6rem 1rem;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+      }
+      .skip:focus {
+        top: 1rem;
       }
 
-      .grain {
-        position: fixed;
-        inset: 0;
-        z-index: 60;
-        pointer-events: none;
-        opacity: 0.1;
-        background-image: var(--grain);
-        background-size: 280px;
-        mix-blend-mode: multiply;
-      }
-      .grain-dark {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        opacity: 0.22;
-        background-image: var(--grain);
-        background-size: 260px;
-        mix-blend-mode: overlay;
-      }
-      .creased {
-        position: relative;
-      }
-      .creased::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background-image: var(--crumple);
-        background-size: 680px;
-        mix-blend-mode: multiply;
-        opacity: 0.18;
-      }
-
-      /* ---------- nav ---------- */
-      #nav {
-        position: fixed;
+      /* ---------- top bar ---------- */
+      .top {
+        position: sticky;
         top: 0;
-        left: 0;
-        right: 0;
         z-index: 50;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: clamp(0.9rem, 2vh, 1.4rem) var(--pad);
-        background: rgba(251, 251, 251, 0.85);
-        backdrop-filter: blur(14px);
-        border-bottom: 1px solid rgba(28, 28, 28, 0.08);
-        transition: transform 0.7s var(--ease);
+        gap: 1rem;
+        padding: 0.8rem var(--pad);
+        background: rgba(255, 246, 248, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
       }
-      #nav.hide {
-        transform: translateY(-180%);
+      .top-logo {
+        color: var(--ink);
       }
-      .mark {
-        display: grid;
-        place-items: center;
-        padding: 0.35rem 0;
-        transition: opacity 0.4s;
+      .top-logo .logo {
+        height: 30px;
       }
-      .mark:hover {
-        opacity: 0.65;
-      }
-      .mark img {
-        height: 26px;
-        width: auto;
-      }
-      .nav-right {
+      .top-right {
         display: flex;
         align-items: center;
-        gap: clamp(1rem, 3vw, 2rem);
+        gap: clamp(0.8rem, 2.5vw, 1.8rem);
       }
-      .nav-back {
-        font-size: 0.84rem;
-        color: var(--caption);
-        transition: color 0.3s;
+      .top-link {
+        font-size: 0.9rem;
+        color: var(--text);
       }
-      .nav-back:hover {
+      .top-link:hover {
         color: var(--ink);
       }
-      .nav-pill {
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 1.1rem;
         border-radius: 999px;
-        border: 1px solid rgba(28, 28, 28, 0.18);
-        padding: 0.7rem 1.15rem;
-        font-size: 0.82rem;
-        color: var(--ink);
-        transition:
-          background 0.4s,
-          color 0.4s,
-          border-color 0.4s;
+        background: var(--rose);
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: background 0.25s;
       }
-      .nav-pill:hover {
-        background: var(--ink);
-        color: var(--on-dark);
-        border-color: var(--ink);
+      .btn:hover {
+        background: var(--rose-dark);
       }
 
-      /* ---------- cursor ---------- */
-      #cursor {
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 120;
-        pointer-events: none;
+      /* ---------- heading ---------- */
+      .head,
+      .doc {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding-left: var(--pad);
+        padding-right: var(--pad);
       }
-      html.hide-cursor,
-      html.hide-cursor * {
-        cursor: none !important;
+      .head {
+        padding-top: clamp(3rem, 9vh, 5.5rem);
+        padding-bottom: clamp(2.2rem, 5vh, 3.2rem);
       }
-      #cursor .c-ring {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 34px;
-        height: 34px;
-        transform: translate(-50%, -50%);
+      .kicker {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.1);
-        -webkit-backdrop-filter: blur(5px) saturate(1.7);
-        backdrop-filter: blur(5px) saturate(1.7);
-        box-shadow:
-          inset 0 0 0 1px rgba(255, 255, 255, 0.55),
-          inset 0 2px 5px rgba(255, 255, 255, 0.35),
-          0 0 0 1px rgba(24, 24, 24, 0.13),
-          0 8px 18px -8px rgba(20, 20, 20, 0.4);
-        transition:
-          width 0.45s var(--ease),
-          height 0.45s var(--ease),
-          border-radius 0.45s var(--ease),
-          background 0.45s,
-          opacity 0.35s;
+        background: var(--blush);
+        color: var(--rose-dark);
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-bottom: 1.1rem;
       }
-      #cursor.on-link .c-ring {
-        width: 58px;
-        height: 58px;
-        background: rgba(255, 255, 255, 0.07);
-        opacity: 0.5;
-      }
-      #cursor.hidden {
-        opacity: 0;
-      }
-      @media (hover: none) {
-        #cursor {
-          display: none;
-        }
-      }
-
-      /* ---------- masthead ---------- */
-      .doc-head {
-        position: relative;
-        padding: calc(var(--air) + 4rem) var(--pad) clamp(2.5rem, 6vh, 4rem);
-      }
-      .doc-head > * {
-        position: relative;
-        z-index: 2;
-      }
-      .doc-kicker {
-        font-family: var(--hand);
-        font-size: 1.4rem;
-        color: var(--caption);
-        margin-bottom: 0.7rem;
-      }
-      .doc-head h1 {
+      h1 {
         font-family: var(--serif);
         font-weight: 400;
         color: var(--ink);
-        font-size: clamp(2.6rem, 7vw, 5.4rem);
-        line-height: 0.94;
-        letter-spacing: -0.028em;
-        max-width: 16ch;
+        font-size: clamp(2.7rem, 6.5vw, 4.8rem);
+        line-height: 0.98;
+        letter-spacing: -0.02em;
       }
-      .doc-head h1 em {
-        font-style: italic;
-      }
-      .doc-meta {
+      .meta {
         display: flex;
-        gap: clamp(1.6rem, 4vw, 3rem);
         flex-wrap: wrap;
-        margin-top: clamp(1.6rem, 4vh, 2.4rem);
-        padding-top: 1.4rem;
+        gap: 0.8rem 2.6rem;
+        margin-top: 1.8rem;
+        padding-top: 1.3rem;
         border-top: 1px solid var(--line);
         font-size: 0.82rem;
-        color: var(--caption);
+        color: var(--muted);
       }
-      .doc-meta b {
+      .meta b {
         display: block;
+        margin-top: 0.2rem;
         font-weight: 400;
+        font-size: 0.95rem;
         color: var(--ink);
-        margin-top: 0.35rem;
-        font-size: 0.92rem;
       }
-      .doc-intro {
-        max-width: 62ch;
-        margin-top: clamp(1.8rem, 4vh, 2.6rem);
+      .intro {
+        max-width: 66ch;
+        margin-top: 1.8rem;
       }
-      .doc-intro p {
-        font-size: 1.08rem;
-        line-height: 1.8;
-        color: var(--text);
-        margin-bottom: 1.05rem;
+      .intro p {
+        font-size: 1.04rem;
+        line-height: 1.75;
+        margin-bottom: 1rem;
       }
-      .doc-intro a {
+      .intro p:last-child {
+        margin-bottom: 0;
+      }
+      .intro strong {
+        font-weight: 500;
         color: var(--ink);
-        border-bottom: 1px solid rgba(126, 126, 126, 0.7);
       }
-      .doc-intro strong {
-        font-weight: 400;
-        color: var(--ink);
+      .intro a,
+      .sheet a {
+        color: var(--rose-dark);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
       }
 
-      /* ---------- layout ---------- */
+      /* ---------- contents + document ---------- */
       .doc {
-        position: relative;
         display: grid;
-        grid-template-columns: 236px 1fr;
-        gap: clamp(2.5rem, 6vw, 6rem);
-        padding: 0 var(--pad) var(--air);
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: clamp(2rem, 5vw, 4rem);
         align-items: start;
-      }
-      .doc > * {
-        position: relative;
-        z-index: 2;
+        padding-bottom: clamp(4rem, 10vh, 6rem);
       }
       .toc {
         position: sticky;
-        top: calc(clamp(0.9rem, 2vh, 1.4rem) + 74px);
-        align-self: start;
+        top: 88px;
       }
-      .toc p {
-        font-size: 0.78rem;
-        letter-spacing: 0.04em;
-        color: var(--caption);
-        margin-bottom: 1rem;
+      .toc summary {
+        list-style: none;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: 0.8rem;
+        pointer-events: none;
+      }
+      .toc summary::-webkit-details-marker {
+        display: none;
       }
       .toc ol {
         list-style: none;
-        display: grid;
-        gap: 0.5rem;
         counter-reset: toc;
+        display: grid;
+        gap: 0.15rem;
       }
       .toc li {
         counter-increment: toc;
       }
       .toc a {
         display: block;
+        padding: 0.3rem 0 0.3rem 0.8rem;
+        border-left: 2px solid transparent;
         font-size: 0.86rem;
-        line-height: 1.5;
-        color: var(--caption);
-        padding: 0.2rem 0 0.2rem 0.6rem;
-        border-left: 1px solid transparent;
+        line-height: 1.45;
+        color: var(--muted);
         transition:
-          color 0.3s,
-          border-color 0.3s;
+          color 0.2s,
+          border-color 0.2s;
       }
       .toc a::before {
         content: counter(toc) ". ";
-        color: #a3a3a3;
       }
       .toc a:hover {
         color: var(--ink);
       }
       .toc a.on {
         color: var(--ink);
-        border-left-color: var(--icon);
-      }
-      .toc a.on::before {
-        color: var(--icon);
+        border-left-color: var(--rose);
       }
 
-      .doc-body {
-        max-width: 76ch;
-        background: var(--sheet);
+      .sheet {
+        background: var(--paper);
         border: 1px solid var(--line);
-        padding: clamp(1.6rem, 3.4vw, 3rem) clamp(1.5rem, 3.4vw, 3.2rem);
-        box-shadow: 0 26px 44px -38px rgba(28, 28, 28, 0.5);
+        border-radius: 24px;
+        padding: clamp(1.5rem, 4vw, 3.2rem);
+        max-width: 780px;
       }
-      .doc-body section {
-        scroll-margin-top: 110px;
-        padding: clamp(2.2rem, 4.6vh, 3.2rem) 0;
+      .sheet section {
+        scroll-margin-top: 90px;
+        padding: 2.4rem 0;
         border-top: 1px solid var(--line);
       }
-      .doc-body section:first-child {
-        border-top: 0;
+      .sheet section:first-child {
         padding-top: 0;
+        border-top: 0;
       }
-      .doc-body h2 {
+      .sheet section:last-child {
+        padding-bottom: 0;
+      }
+      .sheet h2 {
         font-family: var(--serif);
         font-weight: 400;
         color: var(--ink);
-        font-size: clamp(1.65rem, 2.7vw, 2.35rem);
-        line-height: 1.08;
-        letter-spacing: -0.018em;
-        margin-bottom: 1.35rem;
+        font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        margin-bottom: 1.1rem;
       }
-      .doc-body h3 {
-        font-size: 1.02rem;
-        font-weight: 400;
-        color: #262626;
-        letter-spacing: 0.005em;
-        margin: 1.9rem 0 0.65rem;
+      .sheet h3 {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--ink);
+        margin: 1.7rem 0 0.5rem;
       }
-      .doc-body p {
-        font-size: 1.05rem;
-        line-height: 1.82;
-        color: var(--body);
-        margin-bottom: 1.05rem;
+      .sheet p,
+      .sheet li,
+      .sheet dd {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: var(--text);
       }
-      .doc-body p:last-child {
+      .sheet p {
+        margin-bottom: 1rem;
+      }
+      .sheet p:last-child {
         margin-bottom: 0;
       }
-      .doc-body ul {
+      .sheet strong {
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .sheet ul {
         list-style: none;
         display: grid;
-        gap: 0.75rem;
-        margin: 0.4rem 0 1.3rem;
+        gap: 0.6rem;
+        margin: 0.4rem 0 1.2rem;
       }
-      .doc-body li {
-        font-size: 1.02rem;
-        line-height: 1.78;
-        color: var(--body);
-        padding-left: 1.7rem;
+      .sheet li {
         position: relative;
+        padding-left: 1.3rem;
       }
-      .doc-body li::before {
+      .sheet li::before {
         content: "";
         position: absolute;
-        left: 0;
-        top: 0.82em;
-        width: 11px;
-        height: 1px;
-        background: var(--icon);
-      }
-      .doc-body strong {
-        font-weight: 400;
-        color: var(--ink);
-      }
-      .doc-body a {
-        color: var(--ink);
-        border-bottom: 1px solid rgba(126, 126, 126, 0.7);
-        transition: border-color 0.3s;
-      }
-      .doc-body a:hover {
-        border-color: var(--ink);
+        left: 0.15rem;
+        top: 0.72em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--rose);
       }
 
       .notice {
-        background: var(--paper-2);
-        border: 1px solid var(--line);
-        border-left: 3px solid var(--icon);
-        padding: clamp(1.3rem, 2.2vw, 1.7rem);
-        margin: 0.5rem 0 1.4rem;
+        background: var(--cream-2);
+        border-radius: 16px;
+        padding: clamp(1.1rem, 2.2vw, 1.5rem);
       }
       .notice p {
-        font-size: 0.94rem;
-        line-height: 1.85;
-        letter-spacing: 0.008em;
-        color: var(--body);
-        margin-bottom: 0.85rem;
+        font-size: 0.92rem;
+        line-height: 1.75;
       }
-      .notice p:last-child {
-        margin-bottom: 0;
-      }
-
       .deftable {
         display: grid;
-        gap: 1rem;
-        margin: 0.4rem 0 1.3rem;
+        margin: 0.4rem 0 1.2rem;
       }
       .deftable div {
         display: grid;
-        grid-template-columns: 200px 1fr;
-        gap: 1.3rem;
-        padding-bottom: 1.1rem;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 1.2rem;
+        padding: 1rem 0;
         border-bottom: 1px solid var(--line);
+      }
+      .deftable div:first-child {
+        padding-top: 0.2rem;
       }
       .deftable div:last-child {
         border-bottom: 0;
         padding-bottom: 0;
       }
       .deftable dt {
-        font-size: 0.98rem;
+        font-size: 0.95rem;
+        font-weight: 500;
         color: var(--ink);
         line-height: 1.6;
       }
-      .deftable dd {
-        font-size: 1rem;
-        line-height: 1.78;
-        color: var(--body);
-      }
-
       .fill {
-        background: var(--paper-2);
-        border: 1px solid var(--line);
-        padding: clamp(1.4rem, 2.4vw, 1.9rem);
-        margin-top: 0.6rem;
+        margin-top: 0.8rem;
+        padding: 0.4rem 1.4rem;
+        border-radius: 16px;
+        background: var(--cream-2);
       }
       .fill div {
         display: grid;
-        grid-template-columns: 190px 1fr;
+        grid-template-columns: 190px minmax(0, 1fr);
         gap: 1rem;
-        padding: 0.8rem 0;
+        padding: 0.9rem 0;
         border-bottom: 1px solid var(--line);
       }
       .fill div:last-child {
         border-bottom: 0;
       }
       .fill dt {
-        font-size: 0.88rem;
-        letter-spacing: 0.02em;
-        color: var(--caption);
+        font-size: 0.86rem;
+        color: var(--muted);
       }
       .fill dd {
-        font-size: 1rem;
         color: var(--ink);
-      }
-      .fill dd span {
-        color: var(--caption);
-        font-style: italic;
       }
 
       /* ---------- footer ---------- */
       footer {
-        position: relative;
-        background: var(--dark-deep);
-        color: var(--on-dark);
-        padding: clamp(3rem, 7vh, 4.5rem) var(--pad) clamp(1.6rem, 3vh, 2.2rem);
-        overflow: hidden;
+        border-top: 1px solid var(--line);
+        padding: 2.4rem var(--pad) 1.6rem;
       }
-      footer > * {
-        position: relative;
-        z-index: 2;
+      .f-row,
+      .f-note {
+        max-width: var(--wrap);
+        margin: 0 auto;
       }
-      .f-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 2rem;
-        flex-wrap: wrap;
+      .f-row {
+        display: grid;
+        grid-template-columns: 1.4fr auto auto;
+        align-items: start;
+        gap: 2rem clamp(2.5rem, 6vw, 6rem);
       }
-      .fmark img {
-        height: 26px;
-        width: auto;
+      .f-addr {
+        margin-top: 1rem;
+        font-style: normal;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--text);
+      }
+      .f-addr b {
+        display: block;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .f-logo {
+        color: var(--ink);
+      }
+      .f-logo .logo {
+        height: 32px;
       }
       .f-links {
-        display: flex;
-        gap: clamp(1.2rem, 3vw, 2.4rem);
+        display: grid;
+        gap: 0.35rem;
       }
       .f-links a {
-        font-size: 0.88rem;
-        color: rgba(255, 255, 255, 0.88);
-        transition: color 0.3s;
+        font-size: 0.9rem;
+        color: var(--text);
       }
-      .f-links a:hover {
-        color: var(--pink);
+      .f-links a:hover,
+      .f-links a[aria-current] {
+        color: var(--ink);
       }
       .socials {
         display: flex;
-        gap: 0.6rem;
+        gap: 0.5rem;
       }
       .socials a {
         width: 40px;
         height: 40px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
         border-radius: 50%;
+        border: 1px solid var(--line);
         display: grid;
         place-items: center;
-        color: rgba(255, 255, 255, 0.86);
-        transition:
-          background 0.4s,
-          color 0.4s,
-          border-color 0.4s;
+        color: var(--ink);
+        transition: background 0.2s;
       }
       .socials a:hover {
-        background: var(--on-dark);
-        color: var(--dark-deep);
-        border-color: var(--on-dark);
+        background: var(--blush);
       }
       .f-note {
-        margin-top: clamp(2.2rem, 5vh, 3.2rem);
-        padding-top: 1.4rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        font-size: 0.76rem;
-        color: rgba(255, 255, 255, 0.68);
+        margin-top: 1.8rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.8rem;
+        color: var(--muted);
       }
 
+      /* ---------- phones ---------- */
       @media (max-width: 900px) {
+        .f-row {
+          grid-template-columns: 1fr;
+        }
         .doc {
           grid-template-columns: 1fr;
-          gap: 2rem;
+          gap: 1.2rem;
         }
         .toc {
-          position: relative;
-          top: 0;
-          background: var(--sheet);
+          position: static;
+          background: var(--paper);
           border: 1px solid var(--line);
-          padding: 1.3rem 1.4rem;
+          border-radius: 18px;
+          padding: 0.9rem 1.2rem;
         }
-        .toc ol {
-          grid-template-columns: 1fr 1fr;
-          gap: 0.45rem 1.2rem;
+        .toc summary {
+          pointer-events: auto;
+          cursor: pointer;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin: 0;
+          font-size: 0.9rem;
+          color: var(--ink);
         }
-        .doc-head {
-          padding-top: calc(var(--air) + 2rem);
+        .toc summary::after {
+          content: "+";
+          font-size: 1.2rem;
+          color: var(--rose);
+        }
+        .toc[open] summary::after {
+          content: "\2212";
+        }
+        .toc[open] ol {
+          margin-top: 0.7rem;
+        }
+        .toc a {
+          border-left: 0;
+          padding-left: 0;
         }
         .deftable div,
         .fill div {
           grid-template-columns: 1fr;
-          gap: 0.35rem;
-        }
-        .nav-back {
-          display: none;
+          gap: 0.25rem;
         }
       }
       @media (max-width: 600px) {
-        .toc ol {
-          grid-template-columns: 1fr;
+        .top-link {
+          display: none;
         }
-        .doc-meta {
-          gap: 1.2rem;
+        .sheet {
+          border-radius: 18px;
         }
       }
       @media print {
-        #nav,
-        #cursor,
-        .grain,
+        .top,
+        .toc,
         footer,
-        .toc {
+        .skip {
           display: none;
         }
         body {
           background: #fff;
-          color: #000;
         }
         .doc {
-          grid-template-columns: 1fr;
+          display: block;
           padding: 0;
         }
-        .doc-body section {
+        .sheet {
+          border: 0;
+          padding: 0;
+          max-width: none;
+        }
+        .sheet section {
           break-inside: avoid;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          transition-duration: 0.001ms !important;
-        }
-        #cursor {
-          display: none;
         }
       }
     </style>
   </head>
   <body>
-    <div class="grain"></div>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="chapter-logo" viewBox="116 536 1806 756">
+        <path
+          d="M1911.74,837.09c-6.07-3.17-13.5,8.91-22.63,7.07-13.13-2.65-9.65-30.33-24.76-51.26-15.69-21.73-48.4-32.46-74.89-27.65-35.28,6.41-64.2,40.18-71.44,84.39v-47.65c0-12.53-3.19-22.04-9.55-28.52-6.37-6.48-14.86-9.73-25.46-9.73s-18.04,2.94-22.27,8.79v183.17c0,37.95-31.17,68.74-69.68,68.85-26.08,0-47.09-6.79-62.98-20.37-15.91-13.59-25.77-33.76-29.57-60.51,41.13,0,74.96-10.34,101.46-31.01,26.51-20.7,39.77-46.72,39.77-78.06,0-19.22-6.14-35.83-18.45-49.84-12.31-14-31.81-21-58.53-21-36.9,0-67.25,12.86-91,38.57-23.75,25.7-35.63,61.43-35.63,107.19,0,30.98,6.32,56.76,18.66,77.59-1.45,3.08-3,5.98-4.68,8.61-12.31,19.23-31.6,28.84-57.89,28.84-17.4,0-32.78-6.28-46.14-18.81-13.36-12.53-20.04-30.3-20.04-53.28v-156.01c6.78-.26,13.48-.71,20.37-.71l.51-1.26h87.93c0-7.94-1.4-13.59-4.14-16.94-2.76-3.33-8.6-5-17.5-5h-87.17v-92.79c-5.96-5.85-13.79-8.78-23.54-8.78s-17.81,3.23-24.18,9.71c-7.33,7.46-10.43,18.92-9.33,34.39,2.25,31.68-17.51,60.83-48.73,68.76l-35.65,9.05c-1.03.26-2.1-.03-2.87-.75-20.22-18.94-47.94-28.4-83.16-28.4s-65.45,17.36-87.49,52.04v-13.79c0-12.53-3.19-22.04-9.55-28.52-6.37-6.48-14.86-9.73-25.46-9.73s-18.04,2.94-22.27,8.79v245.46c-26.37,11.63-45.68,7.79-57.89-11.63-7.65-12.13-11.46-30.1-11.46-53.91v-179.92c-5.94-5.85-14.95-8.79-27.05-8.79s-20.89,6.07-26.39,18.2c-12.3-12.13-33.09-18.2-62.36-18.2-38.18,0-68.83,11.51-91.95,34.49-23.13,22.99-34.68,58.72-34.68,107.21,0,36.72,5.51,66.33,16.44,88.96-11.74,20.09-25.05,30.15-39.98,30.15s-26.1-6.05-33.73-18.18c-7.65-12.13-11.46-30.1-11.46-53.91v-89.03c0-32.18-8.16-56.83-24.49-73.98-16.33-17.14-38.28-25.71-65.85-25.71-33.32,0-58.9,11.68-76.73,35.03-2.54,3.33-7.9,1.51-7.9-2.66v-15.32c0-15.24,5.42-30.17,15.68-41.58,36.63-40.74,54.95-80.83,54.95-120.28s-11.74-65.11-35.1-75.47c-1.1-.49-3.11-.98-4.31-1.09-36.5-3.35-60.69,8.67-72.59,36.12-10.6,24.45-15.9,63.86-15.9,118.18v169.78c-.06,2.46-.13,4.91-.2,7.37.14,7.39.05,24.64-4.53,44.86v65.71c1.63-3.25,3.17-6.52,4.73-9.78v36.15c0,12.53,3.18,22.04,9.55,28.52,6.35,6.5,14.84,9.73,25.44,9.73s18.04-2.93,22.28-8.79v-107.19c0-53.08,7.2-90.91,21.63-113.48,14.41-22.57,32.86-33.84,55.35-33.84,25.46,0,38.18,24.86,38.18,74.61v89.01c0,29.27,8.8,53.2,26.41,71.78,17.59,18.6,39.77,27.91,66.49,27.91s48.25-11.41,64.98-34.18c18.54,22.72,45.83,34.18,82.01,34.18,17.81,0,33.73-5.02,47.73-15.05,14.07-10.08,25.15-23.74,33.01-40.97,13.97,37.34,42.4,56.02,85.35,56.02,12.78,0,24.19-2.34,34.35-6.72v204.83c0,12.53,3.18,22.04,9.55,28.52,6.37,6.48,14.84,9.71,25.46,9.71s18.02-2.92,22.27-8.78v-373.01c0-38.45,8.91-67.28,26.72-86.51,17.81-19.22,36.59-28.84,56.32-28.84,17.4,0,31.42,5.87,42.06,17.59,2.23,2.45,1.2,6.38-1.76,7.91-65.27,33.85-97.9,84.08-97.9,150.67,0,29.25,7.53,50.58,22.59,63.94,15.05,13.38,32.35,20.07,51.85,20.07,33.09,0,59.91-12.43,80.5-37.31,20.56-24.86,30.86-57.45,30.86-97.79s-7.01-72.41-21.01-96.24c21.78-6.82,44.29-11.9,67.44-15.45v137.69c0,36.38,10.39,63.74,31.17,82.14,20.78,18.38,49,27.58,84.63,27.58s62.03-11.07,79.23-33.23c2.2-2.84,3.86-6.05,5.78-9.08,2.25,2.36,4.49,4.72,6.96,6.89,26.93,23.62,62.67,35.42,107.2,35.42,32.77,0,59.33-6.96,79.82-20.76,1.58,4.3,3.77,8.03,6.73,11.03,6.35,6.5,14.84,9.73,25.44,9.73s18.04-2.93,22.28-8.79v-99.67c0-24.66,7.94-54.84,23.85-90.59,15.91-35.73,33.83-53.6,53.77-53.6,11.46,0,21.21,4.81,29.27,14.42,6.08,7.25,8.04,13.66,10.58,20.01,4.43,11.05,11.84,30,25.61,38.41,15.51,9.48,41.37,7.03,50.65-6.53,6.06-8.86,5.27-22.79,0-25.55ZM402.16,595.09c2.54-19.22,8.04-28.84,16.54-28.84,15.28,0,22.9,17.35,22.9,52.04s-14.41,70.42-43.25,107.21c0-67.72,1.26-111.17,3.81-130.4ZM826.57,939.89c0,25.08-7.54,45.46-22.59,61.12-15.07,15.68-28.95,23.52-41.68,23.52s-22.9-2.4-30.53-7.21c-7.65-4.8-14.43-16.39-20.37-34.79-5.94-18.38-8.91-44.1-8.91-77.11,0-50.15,7.01-82.75,21.01-97.8,6.77-7.94,14-13.16,21.63-15.68,7.63-2.5,17.92-3.76,30.86-3.76s24.6,6.07,34.99,18.18c10.39,12.13,15.6,28.01,15.6,47.65v85.88ZM1109.72,1023.9c-11.05,0-20.59-5.02-28.64-15.05-8.06-10.03-12.1-24.23-12.1-42.62,0-56,28-99.06,83.99-129.14,5.94,20.48,8.92,48.69,8.92,84.62,0,68.13-17.4,102.19-52.18,102.19ZM1496.58,914.82c0-45.97,4.35-78.57,13.05-97.8,8.68-19.22,23.01-28.84,42.94-28.84,13.13,0,23.32,4.29,30.53,12.86s10.82,21,10.82,37.29c0,25.51-9.65,44.73-28.95,57.68-19.31,12.96-42.12,21.1-68.4,24.44v-5.63Z"
+        />
+        <path
+          d="M319.31,987.83c-6.05,5.92-17.46,17.04-37.41,22.91-8.33,2.45-17.22,3.67-26.67,3.67-25.42,0-45.21-9.16-59.39-27.51-14.18-18.34-21.27-48.04-21.27-89.1s3.78-71.17,11.33-90.36c7.54-19.17,19.98-28.77,37.29-28.77,9.95,0,18.42,4.8,25.42,14.38,6.98,9.6,10.49,20.22,10.49,31.89s-1.09,20.64-3.31,26.89c2.95,5,9.2,7.51,18.78,7.51,5.16,0,10.51-3.14,16.04-9.38,5.52-6.26,8.27-14.59,8.27-25.02,0-19.17-5.34-35.74-16.02-49.71-10.69-13.96-27.62-20.95-50.82-20.95-32.04,0-58.39,12.82-79.01,38.47-20.62,25.63-30.93,61.27-30.93,106.91s11.69,80.27,35.08,103.81c23.38,23.56,55.71,35.33,96.95,35.33,18.79,0,35.64-3.77,50.56-11.26,14.91-7.5,26.51-17.08,34.8-28.77,1.31-1.85,2.51-3.71,3.66-5.58v-46.38c-3.66,13.15-10.63,28.09-23.83,41.02Z"
+        />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to the content</a>
 
-    <nav id="nav">
-      <a href="index.html" class="mark" aria-label="chapter — home">
-        <img src="assets/logo/chapterlogoNewBlack.svg" alt="" />
-      </a>
-      <div class="nav-right">
-        <a class="nav-back" href="index.html">Back to the story</a>
-        <a class="nav-pill" href="index.html#get-app">Join the waitlist</a>
-      </div>
-    </nav>
-
-    <div id="cursor" aria-hidden="true"><span class="c-ring"></span></div>
-
-    <header class="doc-head creased">
-      <p class="doc-kicker">what we keep, and why</p>
-      <h1>Privacy <em>Policy</em></h1>
-      <div class="doc-meta">
-        <div>Last updated<b>July 2026</b></div>
-        <div>Applies to<b>The Chapter app and website</b></div>
-        <div>Governed by<b>The laws of India</b></div>
-      </div>
-      <div class="doc-intro">
-        <p>
-          This Privacy Policy is an electronic record published in accordance
-          with the Digital Personal Data Protection Act, 2023 and the rules
-          framed thereunder. It governs the processing, collection, retention
-          and dissemination of digital personal data by Chapter.
-        </p>
-        <p>
-          By accessing or using the Chapter application (the
-          <strong>"Platform"</strong>), the user (the
-          <strong>"Data Principal"</strong>) provides free, specific, informed,
-          unconditional and unambiguous consent to the processing of their
-          digital personal data as described here.
-        </p>
-      </div>
+    <header class="top">
+      <a href="index.html" class="top-logo" aria-label="Chapter home"
+        ><svg class="logo" aria-hidden="true"><use href="#chapter-logo" /></svg
+      ></a>
+      <nav class="top-right" aria-label="Main">
+        <a class="top-link" href="index.html">Home</a>
+        <a href="guidelines.html">Community guidelines</a>
+        <a class="top-link" href="terms.html">Terms of Service</a>
+        <a class="btn" href="index.html#get">Get the app</a>
+      </nav>
     </header>
 
-    <main class="doc creased">
-      <aside class="toc">
-        <p>Contents</p>
-        <ol>
-          <li><a href="#fiduciary">Who is responsible for your data</a></li>
-          <li><a href="#collected">What we collect</a></li>
-          <li><a href="#purposes">Why we process it</a></li>
-          <li>
-            <a href="#ai">Restriction on artificial intelligence training</a>
-          </li>
-          <li><a href="#shared">Governance of shared digital assets</a></li>
-          <li>
-            <a href="#public">Public dissemination and community discovery</a>
-          </li>
-          <li><a href="#minors">Protection of minors</a></li>
-          <li><a href="#retention">Data retention and erasure</a></li>
-          <li><a href="#rights">Your rights</a></li>
-          <li><a href="#grievance">Grievance redressal mechanism</a></li>
-        </ol>
-      </aside>
-      <div class="doc-body">
-        <section id="fiduciary">
-          <h2>Who is responsible for your data</h2>
+    <main id="main">
+      <div class="head">
+        <p class="kicker">Legal</p>
+        <h1>Privacy Policy</h1>
+        <div class="meta">
+          <div>Last updated<b>July 2026</b></div>
+          <div>Applies to<b>The Chapter app and website</b></div>
+          <div>Governed by<b>The laws of India</b></div>
+        </div>
+        <div class="intro">
           <p>
-            For the purposes of the Digital Personal Data Protection Act, the
-            entity determining the purpose and means of the processing of
-            digital personal data is <strong>Hallucinate Labs</strong> —
-            referred to here as the Data Fiduciary, Chapter, we or us.
+            This Privacy Policy is an electronic record published in accordance
+            with the Digital Personal Data Protection Act, 2023 and the rules
+            framed thereunder. It governs the processing, collection, retention
+            and dissemination of digital personal data by Chapter.
           </p>
-          <dl class="fill">
-            <div>
-              <dt>Registered office address</dt>
-              <dd>
-                <span
-                  >Ecospace Business Park Premises, Block 4A 5th Floor, <br />
-                  New Town Action Area II, Rajarhat West-Bengal - 700156</span
-                >
-              </dd>
-            </div>
-          </dl>
-        </section>
-        <section id="collected">
-          <h2>What we collect</h2>
           <p>
-            We adhere to the principle of data minimisation and process only the
-            personal data strictly necessary for lawful purposes.
+            By accessing or using the Chapter application (the
+            <strong>"Platform"</strong>), the user (the
+            <strong>"Data Principal"</strong>) provides free, specific,
+            informed, unconditional and unambiguous consent to the processing of
+            their digital personal data as described here.
           </p>
-          <dl class="deftable">
-            <div>
-              <dt>Registration and account data</dt>
-              <dd>
-                Mobile number, email address, date of birth, and cryptographic
-                authentication credentials.
-              </dd>
-            </div>
-            <div>
-              <dt>Profile and linkage data</dt>
-              <dd>
-                Legal or preferred name, gender, dates of significance, and the
-                cryptographic linkage code used to establish the connection
-                between two Data Principals.
-              </dd>
-            </div>
-            <div>
-              <dt>User-generated content</dt>
-              <dd>
-                Photographs, audio-visual materials, textual journal entries and
-                bucket list selections voluntarily uploaded to the shared
-                interface.
-              </dd>
-            </div>
-            <div>
-              <dt>Usage and interaction metrics</dt>
-              <dd>
-                Telemetry detailing platform engagement, including logged
-                activities, saved geographical locations and feature
-                utilisation.
-              </dd>
-            </div>
-            <div>
-              <dt>Technical data</dt>
-              <dd>
-                Device identifiers, IP addresses, operating system
-                specifications and related security diagnostics.
-              </dd>
-            </div>
-            <div>
-              <dt>Geolocation data</dt>
-              <dd>
-                Precise spatial coordinates collected exclusively during active
-                use of the application, subject to your explicit and revocable
-                consent. The Platform strictly prohibits continuous background
-                location tracking.
-              </dd>
-            </div>
-          </dl>
-        </section>
-        <section id="purposes">
-          <h2>Why we process it</h2>
-          <p>
-            Pursuant to Section 4 of the Digital Personal Data Protection Act,
-            digital personal data is processed solely for the following
-            specified, clear and lawful purposes:
-          </p>
-          <ul>
+        </div>
+      </div>
+
+      <div class="doc">
+        <details class="toc" open>
+          <summary>Contents</summary>
+          <ol>
+            <li><a href="#fiduciary">Who is responsible for your data</a></li>
+            <li><a href="#collected">What we collect</a></li>
+            <li><a href="#purposes">Why we process it</a></li>
             <li>
-              <strong>Execution of core services.</strong> Registration data,
-              linkage data and user-generated content are processed to perform
-              the contract — specifically, to maintain the linked digital
-              environment and synchronise real-time updates.
+              <a href="#ai">Restriction on artificial intelligence training</a>
             </li>
+            <li><a href="#shared">Governance of shared digital assets</a></li>
             <li>
-              <strong>Service curation.</strong> Active geolocation data and
-              interaction metrics are processed to furnish localised
-              recommendations. This relies on explicit consent and does not
-              involve invasive behavioural monitoring or the monetisation of
-              data through third-party advertisers.
+              <a href="#public">Public dissemination and community discovery</a>
             </li>
-            <li>
-              <strong>Security and compliance.</strong> Technical data is
-              processed to maintain network integrity, prevent fraudulent
-              activity and ensure compliance with statutory obligations.
-            </li>
-          </ul>
-        </section>
-        <section id="ai">
-          <h2>Restriction on artificial intelligence training</h2>
-          <div class="notice">
+            <li><a href="#minors">Protection of minors</a></li>
+            <li><a href="#retention">Data retention and erasure</a></li>
+            <li><a href="#rights">Your rights</a></li>
+            <li><a href="#grievance">Grievance redressal mechanism</a></li>
+          </ol>
+        </details>
+        <article class="sheet">
+          <section id="fiduciary">
+            <h2>Who is responsible for your data</h2>
             <p>
-              The Data Fiduciary expressly stipulates that identifiable
-              relationship data, including user-generated content and personal
-              reflections, shall not be used as training data for artificial
-              intelligence or machine learning models. Any analytics derived for
-              platform optimisation shall be strictly anonymised and aggregated.
+              For the purposes of the Digital Personal Data Protection Act, the
+              entity determining the purpose and means of the processing of
+              digital personal data is <strong>Hallucinate Labs</strong>,
+              referred to here as the Data Fiduciary, Chapter, we or us.
             </p>
-          </div>
-        </section>
-        <section id="shared">
-          <h2>Governance of shared digital assets</h2>
-          <p>
-            Because the Platform links two Data Principals, the following
-            protocols apply to changes in relationship status or account
-            termination.
-          </p>
-          <h3>Content ownership and attribution</h3>
-          <p>
-            Each Data Principal retains proprietary rights and exclusive
-            deletion authority over the specific user-generated content they
-            originate. A Data Principal cannot unilaterally delete content
-            uploaded by the connected partner.
-          </p>
-          <h3>Dissolution of linked accounts</h3>
-          <p>
-            If the linkage between two Data Principals is severed, the joint
-            digital interface is converted into a static, read-only archive.
-            Both Data Principals retain continuous access to previously
-            generated historical content. No subsequent modifications or
-            additions to the archived interface are permitted, subject to each
-            individual’s statutory right to request erasure of their personally
-            uploaded data.
-          </p>
-          <h3>Individual account termination</h3>
-          <p>
-            Should a Data Principal request complete erasure of their account,
-            all individual authentication credentials and private profile data
-            are permanently deleted. Previously shared user-generated content
-            remains accessible within the surviving Data Principal’s interface,
-            recognising the joint nature of the historical record.
-          </p>
-        </section>
-        <section id="public">
-          <h2>Public dissemination and community discovery</h2>
-          <h3>Visibility modifications</h3>
-          <p>
-            The authority to change the privacy configuration of a shared
-            environment from Private to Public is presently restricted to the
-            Data Principal who initiated the original linkage.
-          </p>
-          <h3>Scope of public disclosure</h3>
-          <p>
-            Once designated as Public, only explicitly designated content —
-            milestones, selected media and bucket list items — is rendered
-            visible to third parties. Private textual entries, direct
-            communications and restricted reflections remain strictly
-            confidential.
-          </p>
-        </section>
-        <section id="minors">
-          <h2>Protection of minors</h2>
-          <p>
-            The Platform is strictly restricted to individuals who have attained
-            the age of majority, eighteen (18) years or older. The Data
-            Fiduciary does not knowingly collect, process or retain the digital
-            personal data of children. Upon registration, users are legally
-            bound to verify their age. Upon discovery of any account operated by
-            a minor, the Data Fiduciary shall execute immediate suspension and
-            permanent data erasure.
-          </p>
-        </section>
-        <section id="retention">
-          <h2>Data retention and erasure</h2>
-          <p>
-            In compliance with Section 8(7) of the Digital Personal Data
-            Protection Act, the Data Fiduciary shall not retain digital personal
-            data beyond the period necessary to satisfy its stated lawful
-            purpose.
-          </p>
-          <h3>Inactivity protocol</h3>
-          <p>
-            Accounts registering zero activity for a continuous period of
-            twenty-four (24) months are designated for permanent deletion. The
-            Data Fiduciary will issue reasonable prior written notice before
-            executing such deletion.
-          </p>
-        </section>
-        <section id="rights">
-          <h2>Your rights</h2>
-          <p>
-            Pursuant to Sections 11 to 14 of the Digital Personal Data
-            Protection Act, Data Principals hold the following rights:
-          </p>
-          <dl class="deftable">
-            <div>
-              <dt>Right to information</dt>
-              <dd>
-                To obtain a summary of the personal data undergoing processing
-                and of the underlying processing activities.
-              </dd>
+            <dl class="fill">
+              <div>
+                <dt>Registered office address</dt>
+                <dd>
+                  Ecospace Business Park Premises, Block 4A 5th Floor, New Town
+                  Action Area II, Rajarhat West-Bengal - 700156
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <section id="collected">
+            <h2>What we collect</h2>
+            <p>
+              We adhere to the principle of data minimisation and process only
+              the personal data strictly necessary for lawful purposes.
+            </p>
+            <dl class="deftable">
+              <div>
+                <dt>Registration and account data</dt>
+                <dd>
+                  Mobile number, email address, date of birth, and cryptographic
+                  authentication credentials.
+                </dd>
+              </div>
+              <div>
+                <dt>Profile and linkage data</dt>
+                <dd>
+                  Legal or preferred name, gender, dates of significance, and
+                  the cryptographic linkage code used to establish the
+                  connection between two Data Principals.
+                </dd>
+              </div>
+              <div>
+                <dt>User-generated content</dt>
+                <dd>
+                  Photographs, audio-visual materials, textual journal entries
+                  and bucket list selections voluntarily uploaded to the shared
+                  interface.
+                </dd>
+              </div>
+              <div>
+                <dt>Usage and interaction metrics</dt>
+                <dd>
+                  Telemetry detailing platform engagement, including logged
+                  activities, saved geographical locations and feature
+                  utilisation.
+                </dd>
+              </div>
+              <div>
+                <dt>Technical data</dt>
+                <dd>
+                  Device identifiers, IP addresses, operating system
+                  specifications and related security diagnostics.
+                </dd>
+              </div>
+              <div>
+                <dt>Geolocation data</dt>
+                <dd>
+                  Precise spatial coordinates collected exclusively during
+                  active use of the application, subject to your explicit and
+                  revocable consent. The Platform strictly prohibits continuous
+                  background location tracking.
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <section id="purposes">
+            <h2>Why we process it</h2>
+            <p>
+              Pursuant to Section 4 of the Digital Personal Data Protection Act,
+              digital personal data is processed solely for the following
+              specified, clear and lawful purposes:
+            </p>
+            <ul>
+              <li>
+                <strong>Execution of core services.</strong> Registration data,
+                linkage data and user-generated content are processed to perform
+                the contract, specifically to maintain the linked digital
+                environment and synchronise real-time updates.
+              </li>
+              <li>
+                <strong>Service curation.</strong> Active geolocation data and
+                interaction metrics are processed to furnish localised
+                recommendations. This relies on explicit consent and does not
+                involve invasive behavioural monitoring or the monetisation of
+                data through third-party advertisers.
+              </li>
+              <li>
+                <strong>Security and compliance.</strong> Technical data is
+                processed to maintain network integrity, prevent fraudulent
+                activity and ensure compliance with statutory obligations.
+              </li>
+            </ul>
+          </section>
+          <section id="ai">
+            <h2>Restriction on artificial intelligence training</h2>
+            <div class="notice">
+              <p>
+                The Data Fiduciary expressly stipulates that identifiable
+                relationship data, including user-generated content and personal
+                reflections, shall not be used as training data for artificial
+                intelligence or machine learning models. Any analytics derived
+                for platform optimisation shall be strictly anonymised and
+                aggregated.
+              </p>
             </div>
-            <div>
-              <dt>Right to correction and erasure</dt>
-              <dd>
-                To rectify inaccurate data and to demand erasure of personal
-                data where the purpose for processing has been fulfilled or
-                consent has been withdrawn.
-              </dd>
-            </div>
-            <div>
-              <dt>Right to withdraw consent</dt>
-              <dd>
-                To unilaterally withdraw consent for optional processing
-                activities, including location services, at any time and without
-                terminating your account.
-              </dd>
-            </div>
-            <div>
-              <dt>Right of nomination</dt>
-              <dd>
-                To nominate an individual to exercise your statutory rights in
-                the event of death or incapacity. Nomination must be
-                affirmatively executed by you; a connected partner does not hold
-                default nominee status without explicit designation.
-              </dd>
-            </div>
-          </dl>
-        </section>
-        <section id="grievance">
-          <h2>Grievance redressal mechanism</h2>
-          <p>
-            Pursuant to Section 8(9) of the Digital Personal Data Protection
-            Act, the Data Fiduciary has appointed a Grievance Officer to address
-            inquiries, facilitate the exercise of statutory rights and resolve
-            complaints regarding the processing of digital personal data.
-          </p>
-          <dl class="fill">
-            <div>
-              <dt>Grievance Officer</dt>
-              <dd><span>Abu sohel Biswas</span></dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd><span>sohel.biswas@hallucinatelabs.com</span></dd>
-            </div>
-            <div>
-              <dt>Registered office address</dt>
-              <dd>
-                <span
-                  >Ecospace Business Park Premises, Block 4A 5th Floor, <br />
-                  New Town Action Area II, Rajarhat West-Bengal - 700156</span
-                >
-              </dd>
-            </div>
-          </dl>
-          <p>
-            Any Data Principal aggrieved by an unsatisfactory response, or by a
-            failure to resolve a grievance, retains the statutory right to
-            register a formal complaint with the Data Protection Board of India.
-          </p>
-        </section>
+          </section>
+          <section id="shared">
+            <h2>Governance of shared digital assets</h2>
+            <p>
+              Because the Platform links two Data Principals, the following
+              protocols apply to changes in relationship status or account
+              termination.
+            </p>
+            <h3>Content ownership and attribution</h3>
+            <p>
+              Each Data Principal retains proprietary rights and exclusive
+              deletion authority over the specific user-generated content they
+              originate. A Data Principal cannot unilaterally delete content
+              uploaded by the connected partner.
+            </p>
+            <h3>Dissolution of linked accounts</h3>
+            <p>
+              If the linkage between two Data Principals is severed, the joint
+              digital interface is converted into a static, read-only archive.
+              Both Data Principals retain continuous access to previously
+              generated historical content. No subsequent modifications or
+              additions to the archived interface are permitted, subject to each
+              individual’s statutory right to request erasure of their
+              personally uploaded data.
+            </p>
+            <h3>Individual account termination</h3>
+            <p>
+              Should a Data Principal request complete erasure of their account,
+              all individual authentication credentials and private profile data
+              are permanently deleted. Previously shared user-generated content
+              remains accessible within the surviving Data Principal’s
+              interface, recognising the joint nature of the historical record.
+            </p>
+          </section>
+          <section id="public">
+            <h2>Public dissemination and community discovery</h2>
+            <h3>Visibility modifications</h3>
+            <p>
+              The authority to change the privacy configuration of a shared
+              environment from Private to Public is presently restricted to the
+              Data Principal who initiated the original linkage.
+            </p>
+            <h3>Scope of public disclosure</h3>
+            <p>
+              Once designated as Public, only explicitly designated content
+              (milestones, selected media and bucket list items) is rendered
+              visible to third parties. Private textual entries, direct
+              communications and restricted reflections remain strictly
+              confidential.
+            </p>
+          </section>
+          <section id="minors">
+            <h2>Protection of minors</h2>
+            <p>
+              The Platform is strictly restricted to individuals who have
+              attained the age of majority, eighteen (18) years or older. The
+              Data Fiduciary does not knowingly collect, process or retain the
+              digital personal data of children. Upon registration, users are
+              legally bound to verify their age. Upon discovery of any account
+              operated by a minor, the Data Fiduciary shall execute immediate
+              suspension and permanent data erasure.
+            </p>
+          </section>
+          <section id="retention">
+            <h2>Data retention and erasure</h2>
+            <p>
+              In compliance with Section 8(7) of the Digital Personal Data
+              Protection Act, the Data Fiduciary shall not retain digital
+              personal data beyond the period necessary to satisfy its stated
+              lawful purpose.
+            </p>
+            <h3>Inactivity protocol</h3>
+            <p>
+              Accounts registering zero activity for a continuous period of
+              twenty-four (24) months are designated for permanent deletion. The
+              Data Fiduciary will issue reasonable prior written notice before
+              executing such deletion.
+            </p>
+          </section>
+          <section id="rights">
+            <h2>Your rights</h2>
+            <p>
+              Pursuant to Sections 11 to 14 of the Digital Personal Data
+              Protection Act, Data Principals hold the following rights:
+            </p>
+            <dl class="deftable">
+              <div>
+                <dt>Right to information</dt>
+                <dd>
+                  To obtain a summary of the personal data undergoing processing
+                  and of the underlying processing activities.
+                </dd>
+              </div>
+              <div>
+                <dt>Right to correction and erasure</dt>
+                <dd>
+                  To rectify inaccurate data and to demand erasure of personal
+                  data where the purpose for processing has been fulfilled or
+                  consent has been withdrawn.
+                </dd>
+              </div>
+              <div>
+                <dt>Right to withdraw consent</dt>
+                <dd>
+                  To unilaterally withdraw consent for optional processing
+                  activities, including location services, at any time and
+                  without terminating your account.
+                </dd>
+              </div>
+              <div>
+                <dt>Right of nomination</dt>
+                <dd>
+                  To nominate an individual to exercise your statutory rights in
+                  the event of death or incapacity. Nomination must be
+                  affirmatively executed by you; a connected partner does not
+                  hold default nominee status without explicit designation.
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <section id="grievance">
+            <h2>Grievance redressal mechanism</h2>
+            <p>
+              Pursuant to Section 8(9) of the Digital Personal Data Protection
+              Act, the Data Fiduciary has appointed a Grievance Officer to
+              address inquiries, facilitate the exercise of statutory rights and
+              resolve complaints regarding the processing of digital personal
+              data.
+            </p>
+            <dl class="fill">
+              <div>
+                <dt>Grievance Officer</dt>
+                <dd>Abu Sohel Biswas</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href="mailto:sohel.biswas@hallucinatelabs.com"
+                    >sohel.biswas@hallucinatelabs.com</a
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt>Registered office address</dt>
+                <dd>
+                  Ecospace Business Park Premises, Block 4A 5th Floor, New Town
+                  Action Area II, Rajarhat West-Bengal - 700156
+                </dd>
+              </div>
+            </dl>
+            <p>
+              Any Data Principal aggrieved by an unsatisfactory response, or by
+              a failure to resolve a grievance, retains the statutory right to
+              register a formal complaint with the Data Protection Board of
+              India.
+            </p>
+          </section>
+        </article>
       </div>
     </main>
 
     <footer>
-      <div class="grain-dark"></div>
-      <div class="f-inner">
-        <a href="index.html" class="fmark" aria-label="chapter — home">
-          <img src="assets/logo/chapterlogoNew.svg" alt="" />
-        </a>
-        <nav class="f-links" aria-label="Legal">
-          <a href="privacy.html">Privacy policy</a>
-          <a href="terms.html">Terms and conditions</a>
+      <div class="f-row">
+        <div class="f-brand">
+          <a href="index.html" class="f-logo" aria-label="Chapter home"
+            ><svg class="logo" aria-hidden="true">
+              <use href="#chapter-logo" /></svg
+          ></a>
+          <address class="f-addr">
+            <b>Infinity BenchMark</b>Unit 802 &amp; 803, Street Number 25, GP
+            Block,<br />Sector&nbsp;V, Salt Lake, Kolkata, West Bengal 700091
+          </address>
+        </div>
+        <nav class="f-links" aria-label="Company">
+          <a href="careers.html">Careers</a>
+          <a href="privacy.html" aria-current="page">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="guidelines.html">Community guidelines</a>
         </nav>
         <div class="socials">
           <a
@@ -1009,139 +938,60 @@
           ></a>
         </div>
       </div>
-      <p class="f-note">© 2026 Hallucinate Labs Pvt. Ltd. Made in Bengaluru.</p>
+      <p class="f-note">&copy; 2026 Hallucinate Labs Pvt. Ltd.</p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
     <script>
       (function () {
         "use strict";
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const isTouch = matchMedia("(hover: none)").matches;
-
-        /* smooth scroll on pointer devices; touch keeps its native momentum */
-        let lenis = null;
-        if (window.Lenis && !reduce && !isTouch) {
-          lenis = new Lenis({
-            duration: 1.08,
-            easing: (t) => 1 - Math.pow(1 - t, 4),
-            wheelMultiplier: 1,
-          });
-          (function raf(t) {
-            lenis.raf(t);
-            requestAnimationFrame(raf);
-          })(0);
-        }
-        document.querySelectorAll('a[href^="#"]').forEach((a) => {
-          a.addEventListener("click", (e) => {
-            const href = a.getAttribute("href");
-            let el = null;
-            if (href.length > 1) {
-              try {
-                el = document.querySelector(href);
-              } catch (_) {}
-            }
-            e.preventDefault();
-            if (lenis)
-              lenis.scrollTo(el || 0, {
-                duration: 1.3,
-                offset: -96,
-                lock: true,
-              });
-            else if (el) el.scrollIntoView({ behavior: "smooth" });
-            else scrollTo({ top: 0, behavior: "smooth" });
-          });
+        /* on phones the contents list starts folded */
+        const toc = document.querySelector(".toc");
+        const phone = matchMedia("(max-width: 900px)");
+        const fold = () =>
+          phone.matches
+            ? toc.removeAttribute("open")
+            : toc.setAttribute("open", "");
+        fold();
+        phone.addEventListener("change", fold);
+        toc.addEventListener("click", (e) => {
+          if (e.target.closest("a") && phone.matches)
+            toc.removeAttribute("open");
         });
 
-        /* the contents list follows where you are */
-        const links = [...document.querySelectorAll(".toc a")];
+        /* the contents list marks the section you are reading */
+        const links = [...toc.querySelectorAll("a")];
         const sections = links
           .map((a) => document.querySelector(a.getAttribute("href")))
           .filter(Boolean);
-        if ("IntersectionObserver" in window && sections.length) {
-          const seen = new Set();
-          const io = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((en) => {
-                en.isIntersecting
-                  ? seen.add(en.target.id)
-                  : seen.delete(en.target.id);
-              });
-              const first = sections.find((s) => seen.has(s.id));
-              links.forEach((a) =>
-                a.classList.toggle(
-                  "on",
-                  !!first && a.getAttribute("href") === "#" + first.id,
-                ),
-              );
-            },
-            { rootMargin: "-96px 0px -70% 0px" },
+        if (!("IntersectionObserver" in window) || !sections.length) return;
+        const seen = new Set();
+        const mark = () => {
+          /* at the very bottom the last section is the one being read, even if it is short */
+          const atEnd =
+            innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+          const cur = atEnd
+            ? sections[sections.length - 1]
+            : sections.find((s) => seen.has(s.id));
+          links.forEach((a) =>
+            a.classList.toggle(
+              "on",
+              !!cur && a.getAttribute("href") === "#" + cur.id,
+            ),
           );
-          sections.forEach((s) => io.observe(s));
-        }
-
-        /* the header steps out of the way as you read down */
-        const nav = document.getElementById("nav");
-        let last = 0;
-        addEventListener(
-          "scroll",
-          () => {
-            const y = scrollY;
-            if (y < 240) {
-              nav.classList.remove("hide");
-              last = y;
-            } else if (Math.abs(y - last) > 14) {
-              nav.classList.toggle("hide", y > last);
-              last = y;
-            }
+        };
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) =>
+              en.isIntersecting
+                ? seen.add(en.target.id)
+                : seen.delete(en.target.id),
+            );
+            mark();
           },
-          { passive: true },
+          { rootMargin: "-90px 0px -65% 0px" },
         );
-
-        /* cursor */
-        const cur = document.getElementById("cursor");
-        if (cur && !isTouch && !reduce) {
-          const ring = cur.querySelector(".c-ring");
-          document.documentElement.classList.add("hide-cursor");
-          let tx = innerWidth / 2,
-            ty = innerHeight / 2,
-            rx = tx,
-            ry = ty,
-            seen = false,
-            t0 = performance.now();
-          const place = (e) => {
-            tx = e.clientX;
-            ty = e.clientY;
-            if (!seen) {
-              rx = tx;
-              ry = ty;
-              seen = true;
-            }
-            cur.classList.remove("hidden");
-          };
-          addEventListener("pointermove", place, { passive: true });
-          document.addEventListener("mouseenter", place);
-          document.addEventListener("mouseleave", () => {
-            cur.classList.add("hidden");
-            seen = false;
-          });
-          addEventListener("blur", () => {
-            cur.classList.add("hidden");
-            seen = false;
-          });
-          document.addEventListener("pointerover", (e) => {
-            cur.classList.toggle("on-link", !!e.target.closest("a, button"));
-          });
-          (function loop(now) {
-            const dt = Math.min(now - t0, 50) / 1000;
-            t0 = now;
-            const k = 1 - Math.exp(-14 * dt);
-            rx += (tx - rx) * k;
-            ry += (ty - ry) * k;
-            ring.style.translate = rx + "px " + ry + "px";
-            requestAnimationFrame(loop);
-          })(t0);
-        }
+        sections.forEach((s) => io.observe(s));
+        addEventListener("scroll", mark, { passive: true });
       })();
     </script>
   </body>
