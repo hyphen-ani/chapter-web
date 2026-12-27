@@ -3,6 +3,7 @@
   "rewrites": [
     { "source": "/chapter/:id", "destination": "/share.html" },
     { "source": "/post/:id", "destination": "/share.html" },
+    { "source": "/open.html", "destination": "/share.html" },
     { "source": "/reset", "destination": "/reset.html" }
   ],
   "headers": [

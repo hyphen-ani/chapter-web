@@ -15,10 +15,10 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Smart app banner on iOS Safari: replace with your App Store ID -->
-    <meta name="apple-itunes-app" content="app-id=0000000000" />
+    <!-- Smart app banner on iOS Safari -->
+    <meta name="apple-itunes-app" content="app-id=6797321158" />
 
-    <!-- Absolute paths: this page is served for every /chapter/* and /post/* URL -->
+    <!-- Absolute paths: this page is served for every /chapter/* and /post/* URL, and /open.html -->
     <link rel="icon" type="image/x-icon" href="/assets/logo/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -312,6 +312,32 @@
           transform: rotate(-3deg);
         }
       }
+      /* invite code, tap to copy */
+      .code-card {
+        margin-top: 1.5rem;
+        padding: 1rem 1.6rem 0.9rem;
+        border: 1px solid var(--blush-2);
+        border-radius: 18px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        cursor: pointer;
+      }
+      .code-card strong {
+        display: block;
+        font-size: 1.6rem;
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: 0.16em;
+        margin-right: -0.16em;
+        overflow-wrap: anywhere;
+        user-select: all;
+        -webkit-user-select: all;
+      }
+      .code-card span {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
     </style>
   </head>
   <body>
@@ -324,7 +350,7 @@
     </header>
 
     <main>
-      <figure class="print rise d1" aria-hidden="true">
+      <figure id="print" class="print rise d1" aria-hidden="true">
         <span class="heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.9 1.2 5.3 3 1.4-1.8 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" /></svg></span>
         <div class="print-paper">
           <div class="ph" id="photoPh"></div>
@@ -338,6 +364,8 @@
       <p class="handle rise d3" id="handle"></p>
       <p class="lede rise d3" id="lede">The places, the films, the small unrepeatable things. Open it in Chapter to read the rest of their story.</p>
 
+      <button id="codeCard" class="code-card rise d3" type="button" hidden><strong id="code"></strong><span id="copy" aria-live="polite">Tap to copy your invite code</span></button>
+
       <div class="actions rise d4">
         <a id="open" class="btn" href="#">Open in Chapter</a>
         <div class="badges">
@@ -345,7 +373,7 @@
           <a id="android" class="badge" href="https://play.google.com/store/apps/details?id=app.joinchapter&hl=en_IN"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iYXJ0d29yayIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHdpZHRoPSIyMzguOTYiIGhlaWdodD0iNzAuODciIHZpZXdCb3g9IjAgMCAyMzguOTYgNzAuODciPgogIDwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyOS44LjMsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiAyLjEuMSBCdWlsZCAzKSAgLS0+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5zdDAgewogICAgICAgIGZpbGw6ICM0Mjg1ZjQ7CiAgICAgIH0KCiAgICAgIC5zdDEgewogICAgICAgIGZpbGw6ICNhNmE2YTY7CiAgICAgIH0KCiAgICAgIC5zdDIgewogICAgICAgIHN0cm9rZTogI2ZmZjsKICAgICAgICBzdHJva2UtbWl0ZXJsaW1pdDogMTA7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAuMnB4OwogICAgICB9CgogICAgICAuc3QyLCAuc3QzIHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CgogICAgICAuc3Q0IHsKICAgICAgICBmaWxsOiAjMzRhODUzOwogICAgICB9CgogICAgICAuc3Q1IHsKICAgICAgICBmaWxsOiAjZmJiYzA0OwogICAgICB9CgogICAgICAuc3Q2IHsKICAgICAgICBmaWxsOiAjZWE0MzM1OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cmVjdCB4PSItLjExIiB3aWR0aD0iMjM5LjE3IiBoZWlnaHQ9IjcwLjg3IiByeD0iOC44NiIgcnk9IjguODYiLz4KICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjMwLjIxLDEuNDJjNC4xLDAsNy40NCwzLjM0LDcuNDQsNy40NHY1My4xNWMwLDQuMS0zLjM0LDcuNDQtNy40NCw3LjQ0SDguNzVjLTQuMSwwLTcuNDQtMy4zNC03LjQ0LTcuNDRWOC44NkMxLjMxLDQuNzYsNC42NSwxLjQyLDguNzUsMS40MmgyMjEuNDZNMjMwLjIxLDBIOC43NUMzLjg4LDAtLjExLDMuOTktLjExLDguODZ2NTMuMTVjMCw0Ljg3LDMuOTksOC44Niw4Ljg2LDguODZoMjIxLjQ2YzQuODcsMCw4Ljg2LTMuOTksOC44Ni04Ljg2VjguODZjMC00Ljg3LTMuOTktOC44Ni04Ljg2LTguODZoMFoiLz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik04My45LDE4LjE1YzAsMS40OC0uNDQsMi42Ny0xLjMyLDMuNTUtMSwxLjA1LTIuMywxLjU3LTMuOSwxLjU3cy0yLjg0LS41My0zLjkxLTEuNTljLTEuMDctMS4wNi0xLjYxLTIuMzgtMS42MS0zLjk2cy41NC0yLjg5LDEuNjEtMy45NmMxLjA3LTEuMDYsMi4zOC0xLjYsMy45MS0xLjYuNzYsMCwxLjQ5LjE1LDIuMTguNDQuNjkuMywxLjI1LjY5LDEuNjYsMS4xOWwtLjkzLjk0Yy0uNy0uODQtMS42Ny0xLjI2LTIuOTEtMS4yNi0xLjEyLDAtMi4wOS4zOS0yLjksMS4xOHMtMS4yMiwxLjgxLTEuMjIsMy4wNi40MSwyLjI4LDEuMjIsMy4wNmMuODIuNzksMS43OCwxLjE4LDIuOSwxLjE4LDEuMTksMCwyLjE4LS40LDIuOTctMS4xOS41MS0uNTIuODEtMS4yMy44OS0yLjE1aC0zLjg2di0xLjI4aDUuMTVjLjA1LjI4LjA3LjU0LjA3LjhaIi8+CiAgICA8cGF0aCBjbGFzcz0ic3QyIiBkPSJNOTIuMDcsMTMuNzFoLTQuODR2My4zN2g0LjM3djEuMjhoLTQuMzd2My4zN2g0Ljg0djEuMzFoLTYuMjF2LTEwLjYzaDYuMjF2MS4zMWgwWiIvPgogICAgPHBhdGggY2xhc3M9InN0MiIgZD0iTTk3LjgzLDIzLjAzaC0xLjM3di05LjMyaC0yLjk3di0xLjMxaDcuM3YxLjMxaC0yLjk3czAsOS4zMiwwLDkuMzJaIi8+CiAgICA8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMTA2LjA4LDIzLjAzdi0xMC42M2gxLjM2djEwLjYzaC0xLjM2WiIvPgogICAgPHBhdGggY2xhc3M9InN0MiIgZD0iTTExMy41MSwyMy4wM2gtMS4zN3YtOS4zMmgtMi45N3YtMS4zMWg3LjN2MS4zMWgtMi45N3MwLDkuMzIsMCw5LjMyWiIvPgogICAgPHBhdGggY2xhc3M9InN0MiIgZD0iTTEzMC4zLDIxLjY2Yy0xLjA1LDEuMDgtMi4zNCwxLjYxLTMuOSwxLjYxcy0yLjg1LS41NC0zLjktMS42MWMtMS4wNS0xLjA3LTEuNTctMi4zOS0xLjU3LTMuOTRzLjUyLTIuODcsMS41Ny0zLjk0YzEuMDQtMS4wOCwyLjM0LTEuNjEsMy45LTEuNjFzMi44NC41NCwzLjg5LDEuNjJjMS4wNSwxLjA4LDEuNTcsMi4zOSwxLjU3LDMuOTNzLS41MiwyLjg3LTEuNTcsMy45NFpNMTIzLjUyLDIwLjc3Yy43OS44LDEuNzUsMS4xOSwyLjg5LDEuMTlzMi4xLS40LDIuODktMS4xOWMuNzktLjgsMS4xOC0xLjgxLDEuMTgtMy4wNXMtLjQtMi4yNi0xLjE4LTMuMDVjLS43OC0uOC0xLjc1LTEuMTktMi44OS0xLjE5cy0yLjEuNC0yLjg5LDEuMTljLS43OC44LTEuMTgsMS44MS0xLjE4LDMuMDVzLjQsMi4yNiwxLjE4LDMuMDVaIi8+CiAgICA8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMTMzLjc5LDIzLjAzdi0xMC42M2gxLjY2bDUuMTcsOC4yN2guMDZsLS4wNi0yLjA1di02LjIyaDEuMzd2MTAuNjNoLTEuNDNsLTUuNDEtOC42N2gtLjA2bC4wNiwyLjA1djYuNjJoLTEuMzcsMFoiLz4KICA8L2c+CiAgPHBhdGggY2xhc3M9InN0MyIgZD0iTTEyMC42MSwzOC41NGMtNC4xNywwLTcuNTYsMy4xNy03LjU2LDcuNTNzMy40LDcuNTMsNy41Niw3LjUzLDcuNTYtMy4yLDcuNTYtNy41My0zLjQtNy41My03LjU2LTcuNTNaTTEyMC42MSw1MC42NGMtMi4yOCwwLTQuMjUtMS44OC00LjI1LTQuNTdzMS45Ny00LjU3LDQuMjUtNC41Nyw0LjI1LDEuODUsNC4yNSw0LjU3LTEuOTcsNC41Ny00LjI1LDQuNTdaTTEwNC4xMSwzOC41NGMtNC4xNywwLTcuNTYsMy4xNy03LjU2LDcuNTNzMy40LDcuNTMsNy41Niw3LjUzLDcuNTYtMy4yLDcuNTYtNy41My0zLjQtNy41My03LjU2LTcuNTNaTTEwNC4xMSw1MC42NGMtMi4yOCwwLTQuMjUtMS44OC00LjI1LTQuNTdzMS45Ny00LjU3LDQuMjUtNC41Nyw0LjI1LDEuODUsNC4yNSw0LjU3LTEuOTcsNC41Ny00LjI1LDQuNTdaTTg0LjQ4LDQwLjg1djMuMmg3LjY1Yy0uMjMsMS44LS44MywzLjExLTEuNzQsNC4wMy0xLjExLDEuMTEtMi44NSwyLjM0LTUuOTEsMi4zNC00LjcxLDAtOC4zOS0zLjgtOC4zOS04LjUxczMuNjgtOC41MSw4LjM5LTguNTFjMi41NCwwLDQuNCwxLDUuNzYsMi4yOGwyLjI2LTIuMjZjLTEuOTEtMS44My00LjQ1LTMuMjItOC4wMi0zLjIyLTYuNDUsMC0xMS44Nyw1LjI1LTExLjg3LDExLjdzNS40MiwxMS43LDExLjg3LDExLjdjMy40OCwwLDYuMTEtMS4xNCw4LjE2LTMuMjgsMi4xMS0yLjExLDIuNzctNS4wOCwyLjc3LTcuNDgsMC0uNzQtLjA2LTEuNDMtLjE3LTJoLTEwLjc2LDBaTTE2NC43NSw0My4zM2MtLjYzLTEuNjgtMi41NC00LjgtNi40NS00LjhzLTcuMTEsMy4wNS03LjExLDcuNTNjMCw0LjIyLDMuMiw3LjUzLDcuNDgsNy41MywzLjQ1LDAsNS40NS0yLjExLDYuMjgtMy4zNGwtMi41Ny0xLjcxYy0uODYsMS4yNi0yLjAzLDIuMDgtMy43MSwyLjA4cy0yLjg4LS43Ny0zLjY1LTIuMjhsMTAuMDgtNC4xNy0uMzQtLjg2aDBaTTE1NC40Nyw0NS44NGMtLjA5LTIuOTEsMi4yNi00LjQsMy45NC00LjQsMS4zMSwwLDIuNDMuNjYsMi44LDEuNmwtNi43NCwyLjhaTTE0Ni4yOCw1My4xNWgzLjMxdi0yMi4xNWgtMy4zMXYyMi4xNVpNMTQwLjg2LDQwLjIyaC0uMTFjLS43NC0uODgtMi4xNy0xLjY4LTMuOTctMS42OC0zLjc3LDAtNy4yMiwzLjMxLTcuMjIsNy41NnMzLjQ1LDcuNTEsNy4yMiw3LjUxYzEuOCwwLDMuMjItLjgsMy45Ny0xLjcxaC4xMXYxLjA4YzAsMi44OC0xLjU0LDQuNDItNC4wMyw0LjQyLTIuMDMsMC0zLjI4LTEuNDYtMy44LTIuNjhsLTIuODgsMS4yYy44MywyLDMuMDMsNC40NSw2LjY4LDQuNDUsMy44OCwwLDcuMTYtMi4yOCw3LjE2LTcuODV2LTEzLjUzaC0zLjE0djEuMjNaTTEzNy4wNiw1MC42NGMtMi4yOCwwLTQuMi0xLjkxLTQuMi00LjU0czEuOTEtNC42LDQuMi00LjYsNC4wMywxLjk0LDQuMDMsNC42LTEuNzcsNC41NC00LjAzLDQuNTRaTTE4MC4yNiwzMWgtNy45MnYyMi4xNWgzLjMxdi04LjM5aDQuNjJjMy42NiwwLDcuMjctMi42NSw3LjI3LTYuODhzLTMuNi02Ljg4LTcuMjctNi44OFpNMTgwLjM0LDQxLjY4aC00Ljd2LTcuNTloNC43YzIuNDcsMCwzLjg3LDIuMDUsMy44NywzLjhzLTEuNCwzLjgtMy44NywzLjhoMFpNMjAwLjc3LDM4LjVjLTIuMzksMC00Ljg3LDEuMDUtNS45LDMuMzlsMi45NCwxLjIzYy42My0xLjIzLDEuNzktMS42MiwzLjAyLTEuNjIsMS43MSwwLDMuNDUsMS4wMywzLjQ4LDIuODV2LjIzYy0uNi0uMzQtMS44OC0uODYtMy40NS0uODYtMy4xNiwwLTYuMzgsMS43NC02LjM4LDQuOTksMCwyLjk2LDIuNTksNC44Nyw1LjUsNC44NywyLjIyLDAsMy40NS0xLDQuMjItMi4xNmguMTF2MS43MWgzLjE5di04LjQ5YzAtMy45My0yLjk0LTYuMTMtNi43My02LjEzaDBaTTIwMC4zOCw1MC42M2MtMS4wOCwwLTIuNTktLjU0LTIuNTktMS44OCwwLTEuNzEsMS44OC0yLjM3LDMuNS0yLjM3LDEuNDUsMCwyLjE0LjMxLDMuMDIuNzQtLjI2LDIuMDUtMi4wMiwzLjUtMy45MywzLjVaTTIxOS4xMiwzOC45OGwtMy43OSw5LjZoLS4xMWwtMy45My05LjZoLTMuNTZsNS45LDEzLjQyLTMuMzYsNy40N2gzLjQ1bDkuMDktMjAuODloLTMuNjhaTTE4OS4zNSw1My4xNWgzLjMxdi0yMi4xNWgtMy4zMXYyMi4xNVoiLz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJzdDYiIGQ9Ik0zNi42LDM0LjQxbC0xOC44NiwyMC4wMnMwLDAsMCwuMDFjLjU4LDIuMTcsMi41NiwzLjc3LDQuOTIsMy43Ny45NCwwLDEuODMtLjI2LDIuNTgtLjdsLjA2LS4wNCwyMS4yMy0xMi4yNS05Ljk0LTEwLjgyWiIvPgogICAgPHBhdGggY2xhc3M9InN0NSIgZD0iTTU1LjY4LDMxaC0uMDJzLTkuMTctNS4zMy05LjE3LTUuMzNsLTEwLjMzLDkuMTksMTAuMzYsMTAuMzYsOS4xMi01LjI2YzEuNi0uODYsMi42OC0yLjU1LDIuNjgtNC40OXMtMS4wNy0zLjYxLTIuNjUtNC40N2gwWiIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTE3LjczLDE2LjQ0Yy0uMTEuNDItLjE3Ljg2LS4xNywxLjMxdjM1LjM4YzAsLjQ1LjA2Ljg5LjE3LDEuMzFsMTkuNTEtMTkuNTEtMTkuNTEtMTguNDlaIi8+CiAgICA8cGF0aCBjbGFzcz0ic3Q0IiBkPSJNMzYuNzQsMzUuNDNsOS43Ni05Ljc2LTIxLjIxLTEyLjNjLS43Ny0uNDYtMS42Ny0uNzMtMi42My0uNzMtMi4zNiwwLTQuMzQsMS42LTQuOTIsMy43OGgwczE5LDE5LDE5LDE5aDBaIi8+CiAgPC9nPgo8L3N2Zz4=" alt="Get it on Google Play" /></a>
         </div>
       </div>
-      <p class="hint rise d4">No app yet? Get it, then tap the link again.</p>
+      <p class="hint rise d4" id="hint">No app yet? Get it, then tap the link again.</p>
     </main>
 
     <footer>Not a dating app, a book for two. <a href="/">joinchapter.app</a></footer>
@@ -363,7 +391,9 @@
 
         /* ---------- which link is this? ----------
            Live site:  /chapter/{id}  or  /post/{id}
-           Testing:    share.html?chapter={id}  or  share.html?post={id} */
+           Emails:     /open.html  (just opens or resumes the app)
+           Testing:    share.html?chapter={id}  or  share.html?post={id}
+                       or  share.html?open=1 */
         var params = new URLSearchParams(location.search);
         var match = location.pathname.match(/\/(chapter|post)\/([A-Za-z0-9-]+)/);
         var type = match
@@ -374,6 +404,7 @@
         var publicId = match
           ? decodeURIComponent(match[2])
           : type ? params.get(type) : null;
+        var justOpen = !type && (/\/open(\.html)?\/?$/.test(location.pathname) || params.has("open"));
 
         var $ = function (id) { return document.getElementById(id); };
 
@@ -386,11 +417,66 @@
           $("caption").textContent = "A page from us";
         }
 
+        /* ---------- the "just open the app" link in our emails ----------
+           /open.html                         welcome, founder letters
+           /open.html?to=return               "your chapter closes soon"
+           /open.html?to=new                  after a chapter was deleted
+           /open.html?to=code                 verification code emails
+           /open.html?to=invite&code={code}   partner invite */
+        if (justOpen) {
+          var to = params.get("to");
+          var code = params.get("code") || "";
+          if (!/^[A-Za-z0-9-]{1,32}$/.test(code)) code = "";
+
+          document.title = "Open Chapter";
+          $("open").textContent = "Open Chapter";
+          var setWords = function (kicker, title, lede) {
+            $("kicker").textContent = kicker;
+            $("title").textContent = title;
+            $("lede").textContent = lede;
+          };
+
+          setWords("Welcome in", "Your story’s waiting.", "The places, the films, the small unrepeatable things. Open Chapter and pick up where you left off.");
+          if (to === "invite") {
+            setWords(
+              "Someone’s saving you a page",
+              "Page one needs you.",
+              code
+                ? "Open Chapter and enter this code to join them."
+                : "Open Chapter and enter the invite code from your email to join them."
+            );
+            $("hint").textContent = "No app yet? Get it, then enter your invite code.";
+            if (code) {
+              $("code").textContent = code;
+              $("codeCard").hidden = false;
+              $("codeCard").addEventListener("click", function () {
+                if (!navigator.clipboard) return;
+                navigator.clipboard.writeText(code).then(
+                  function () { $("copy").textContent = "Copied"; },
+                  function () {}
+                );
+              });
+            }
+          } else if (to === "return") {
+            $("print").hidden = true;
+            setWords("No rush", "Right where you left it.", "Everything you’ve written is still here. Open Chapter to return to it.");
+          } else if (to === "new") {
+            $("print").hidden = true;
+            setWords("Whenever you’re ready", "There’s always room.", "Open Chapter to begin a new one, in your own time.");
+          } else if (to === "code") {
+            $("print").hidden = true;
+            setWords("Verify it’s you", "Got your code?", "Head back to Chapter and enter the code from your email.");
+            $("hint").textContent = "Keep the code to yourself. We’ll never ask you for it.";
+          }
+        }
+
         /* "Open in Chapter" uses the app's own scheme, for when the universal
            link didn't open the app (e.g. inside Instagram's or WhatsApp's browser) */
         var openBtn = $("open");
         if (type && publicId) {
           openBtn.href = APP_SCHEME + type + "/" + encodeURIComponent(publicId);
+        } else if (justOpen) {
+          openBtn.href = APP_SCHEME;
         } else {
           openBtn.style.display = "none";
         }
@@ -400,17 +486,24 @@
         var isAndroid = /Android/i.test(ua);
         if (/iPhone|iPad|iPod/i.test(ua)) $("android").style.display = "none";
         else if (isAndroid) $("ios").style.display = "none";
+        else if (justOpen && !(/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
+          // on a computer there is no app to open
+          openBtn.style.display = "none";
+          $("hint").textContent = "Chapter lives on your phone. Open the email there to jump straight in.";
+        }
 
         /* ---------- Android: open the app automatically ----------
            An intent link opens Chapter if it's installed. If it isn't, Android
            comes back to this page (with noapp=1, so it doesn't loop) and the
            Play Store badge is right there. */
-        if (isAndroid && type && publicId) {
+        if (isAndroid && ((type && publicId) || justOpen)) {
           var back = new URL(location.href);
           back.searchParams.set("noapp", "1");
           var intentUrl =
-            "intent://" + type + "/" + encodeURIComponent(publicId) +
-            "#Intent;scheme=chapterapp;package=" + ANDROID_PACKAGE +
+            (justOpen
+              ? "intent://#Intent;scheme=chapterapp"
+              : "intent://" + type + "/" + encodeURIComponent(publicId) +
+                "#Intent;scheme=chapterapp;package=" + ANDROID_PACKAGE) +
             ";S.browser_fallback_url=" + encodeURIComponent(back.toString()) +
             ";end";
 
