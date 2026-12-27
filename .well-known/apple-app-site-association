@@ -5,11 +5,12 @@
       {
         "appIDs": ["AD574T9839.chaptertogether.com"],
         "components": [
+          { "/": "/open.html", "comment": "email buttons: just open the app" },
           { "/": "/chapter/*", "comment": "shared chapters" },
           { "/": "/post/*", "comment": "shared posts" },
           { "/": "/reset", "?": { "token": "?*" }, "comment": "password reset links" }
         ],
-        "paths": ["/chapter/*", "/post/*", "/reset", "/reset*"]
+        "paths": ["/open.html", "/chapter/*", "/post/*", "/reset", "/reset*"]
       }
     ]
   },
